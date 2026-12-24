@@ -38,6 +38,11 @@ p, ul, ol { margin: 0; max-width: 62ch; }
 .lompat { position: absolute; left: -99rem; }
 .lompat:focus { left: 1rem; top: 1rem; z-index: 1; padding: .5rem 1rem; background: var(--putih); }
 
+.jam { max-width: none; padding: .35rem var(--tepi); background: var(--tinta); color: var(--putih); font-size: .875rem; line-height: 1.5; text-align: right; font-variant-numeric: tabular-nums; }
+.jam-angka { display: inline-flex; overflow: hidden; vertical-align: bottom; font-weight: 700; }
+.jam-angka span { animation: gulir .3s ease-out; }
+@keyframes gulir { from { transform: translateY(100%); } }
+
 .kepala {
   display: flex;
   flex-wrap: wrap;
@@ -195,4 +200,4 @@ legend, .isian > label:not(.pilihan) { display: block; padding: 0; margin-bottom
   .susun td { font-size: 1.125rem; }
   .susun .total td { font-size: 1.45rem; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .jam-angka span { animation: none; } }
