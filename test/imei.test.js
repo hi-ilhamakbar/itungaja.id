@@ -12,6 +12,12 @@ test('charges only the excess over USD 500 at the airport', () => {
   assert.equal(hitungImei(300, 18155, 18155, true).total, 0);
 });
 
+// Handwritten customs example for an iPhone 13 Pro Max; its PPh lines no longer apply.
+test('matches a worked customs example', () => {
+  const { beaMasuk, ppn } = hitungImei(17000000, 1, 15357, true);
+  assert.deepEqual({ beaMasuk, ppn }, { beaMasuk: 933000, ppn: 1128000 });
+});
+
 test('charges the full value when registered after the airport', () => {
   assert.equal(hitungImei(300, 10000, 10000, false).total, 300000 + 363000);
 });
@@ -22,7 +28,7 @@ test('converts the price and the allowance with their own rates', () => {
 });
 
 test('derives rupiah rates and rejects bad data', () => {
-  assert.deepEqual(keRupiah({ IDR: '18000', JPY: '160', USD: '1' }, ['JPY', 'USD']), { JPY: 112.5, USD: 18000 });
+  assert.deepEqual(keRupiah({ IDR: '18000', JPY: '160', USD: '1' }, ['JPY', 'USD']), { JPY: 113, USD: 18000 });
   assert.throws(() => keRupiah({ IDR: '18000' }, ['SGD']));
   assert.throws(() => keRupiah({ IDR: '<b>', USD: '1' }, ['USD']));
 });

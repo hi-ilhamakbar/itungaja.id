@@ -96,6 +96,7 @@ p, ul, ol { margin: 0; max-width: 62ch; }
 .nota { padding: clamp(1.25rem, 3vw, 2.25rem); background: var(--putih); border: 2px solid; }
 .catatan { margin-top: 1rem; font-size: .9375rem; }
 
+.tentang { border-top: 2px solid; }
 .rumus { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 2rem clamp(2rem, 6vw, 6rem); }
 .rumus-link { display: block; padding: 1.25rem 0; border-block: 2px solid; text-decoration: none; }
 .rumus-link h3 { font-size: clamp(1.5rem, 3vw, 2.25rem); font-stretch: 85%; text-decoration: underline; text-decoration-thickness: .08em; }
