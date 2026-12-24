@@ -113,35 +113,44 @@
   <main id="isi">
     <section class="lembar">
       <h1 class="judul">Kalkulator kurs dunia</h1>
-      <p>Isi jumlah di salah satu mata uang, dan yang lain langsung ikut terhitung. Tambah atau hapus mata uang, sampai 10 sekaligus.</p>
-      <form id="kurs-dunia" autocomplete="off">
-        <div class="zona-alat">
-          <div class="isian">
-            <label for="cari">Tambah mata uang</label>
-            <input type="text" id="cari" name="cari" maxlength="60" spellcheck="false" autocapitalize="off" enterkeyhint="search" aria-describedby="cari-bantu jumlah-status" disabled>
-            <ul class="hasil-cari" id="hasil-cari"></ul>
-            <small id="jumlah-status" role="status"></small>
-            <small id="cari-bantu">Ketik kode, nama mata uang, atau negaranya, misalnya JPY, euro, atau Thailand.</small>
-          </div>
+      <p>Isi jumlahnya, dan semua mata uang lain langsung ikut terhitung. Ketuk kodenya untuk mengganti mata uang.</p>
+      <noscript><p class="catatan">Kalkulator ini butuh JavaScript.</p></noscript>
+      <div class="hitung kurs">
+        <div>
+          <p class="label-utama">Kamu ubah</p>
+          <div id="utama"></div>
+          <p class="catatan" id="kurs-status" role="status">Mengambil kurs terbaru…</p>
+          <p class="catatan">Sumber: <a href="https://www.coinbase.com/" rel="noopener">Coinbase</a> dan <a href="https://www.exchangerate-api.com" rel="noopener">Rates By Exchange Rate API</a>.</p>
         </div>
-        <noscript><p class="catatan">Kalkulator ini butuh JavaScript.</p></noscript>
-        <ul class="nota daftar mata" id="daftar" aria-label="Daftar mata uang"></ul>
-        <p class="catatan" id="kurs-status" role="status">Mengambil kurs terbaru…</p>
-        <p class="catatan">Sumber: <a href="https://www.coinbase.com/" rel="noopener">Coinbase</a> dan <a href="https://www.exchangerate-api.com" rel="noopener">Rates By Exchange Rate API</a>.</p>
-      </form>
+        <div>
+          <p class="label-utama">Menjadi</p>
+          <ul id="daftar" aria-label="Hasil konversi"></ul>
+          <button class="tombol kedua" type="button" id="tambah" disabled>+ Tambah mata uang</button>
+          <p class="catatan" id="jumlah-status" role="status"></p>
+        </div>
+      </div>
+      <dialog id="pilih-mata" aria-labelledby="judul-pilih">
+        <div class="kepala-dialog">
+          <h2 class="kecil" id="judul-pilih">Pilih mata uang</h2>
+          <button type="button" id="tutup" aria-label="Tutup">×</button>
+        </div>
+        <div class="isian">
+          <label for="cari">Cari kode, nama, atau negara</label>
+          <input type="text" id="cari" maxlength="60" spellcheck="false" autocomplete="off" autocapitalize="off" enterkeyhint="search">
+        </div>
+        <p id="cari-kosong" role="status"></p>
+        <ul class="hasil-cari" id="hasil-cari"></ul>
+      </dialog>
       <template id="pola-mata">
-        <li>
-          <div>
-            <h3></h3>
-            <p class="rincian"></p>
-          </div>
-          <div class="waktu isian">
-            <input type="text" inputmode="decimal" maxlength="60">
+        <div class="kartu">
+          <button class="kode" type="button"><span></span></button>
+          <div class="nilai">
+            <input type="text" inputmode="decimal" maxlength="60" autocomplete="off">
             <small class="rasio"></small>
             <small class="galat" role="alert" hidden></small>
           </div>
-          <button type="button">×</button>
-        </li>
+          <button class="silang" type="button">×</button>
+        </div>
       </template>
     </section>
     <section class="lembar kuning">
@@ -150,7 +159,7 @@
         <div><h3>Kenapa berbeda dengan kurs di bank atau money changer?</h3>
         <p>Yang tampil di sini kurs tengah pasar. Bank dan money changer menambahkan selisih jual dan beli, jadi kurs yang kamu dapat biasanya sedikit lebih rendah saat menjual dan lebih tinggi saat membeli.</p></div>
         <div><h3>Seberapa baru kursnya?</h3>
-        <p>Kurs utama diambil langsung saat halaman dibuka, lalu tiap menit. Beberapa mata uang yang jarang diperdagangkan hanya diperbarui sekali sehari, dan itu ditandai di hasilnya.</p></div>
+        <p>Kurs utama diambil langsung saat halaman dibuka, lalu tiap menit. Beberapa mata uang yang jarang diperdagangkan hanya diperbarui sekali sehari, dan itu ditandai di bawah angkanya.</p></div>
         <div><h3>Untuk pajak IMEI pakai kurs mana?</h3>
         <p>Bea Cukai memakai kurs pajak mingguan. Gunakan <a href="/pajak-imei/">kalkulator pajak IMEI</a>.</p></div>
       </div>

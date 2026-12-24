@@ -34,6 +34,8 @@ Isi halaman ditulis langsung di `<main>` pada file HTML-nya. Head, header, menu,
 
 Pindai soal memakai Tesseract.js 7 di `public/vendor/tesseract` (Apache-2.0), yang berjalan di perangkat pengunjung. Karena itu `.htaccess` mengizinkan `wasm-unsafe-eval`.
 
+Bendera di `public/flags` berasal dari circle-flags (MIT).
+
 ## Data zona waktu
 
 Kota dan bandara ada di `public/data/`. Untuk memperbaruinya, jalankan `pip install airportsdata geonamescache`, lalu `python3 scripts/buat-data-lokasi.py`. Aturan zona waktunya sendiri memakai data bawaan browser.

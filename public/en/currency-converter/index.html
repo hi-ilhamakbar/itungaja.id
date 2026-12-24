@@ -113,35 +113,44 @@
   <main id="isi">
     <section class="lembar">
       <h1 class="judul">World currency converter</h1>
-      <p>Enter an amount in any currency and the others update at once. Add or remove currencies, up to 10 at a time.</p>
-      <form id="kurs-dunia" autocomplete="off">
-        <div class="zona-alat">
-          <div class="isian">
-            <label for="cari">Add a currency</label>
-            <input type="text" id="cari" name="cari" maxlength="60" spellcheck="false" autocapitalize="off" enterkeyhint="search" aria-describedby="cari-bantu jumlah-status" disabled>
-            <ul class="hasil-cari" id="hasil-cari"></ul>
-            <small id="jumlah-status" role="status"></small>
-            <small id="cari-bantu">Type a code, currency name or country, such as JPY, euro or Thai.</small>
-          </div>
+      <p>Enter an amount and every other currency updates at once. Tap a code to change the currency.</p>
+      <noscript><p class="catatan">This calculator needs JavaScript.</p></noscript>
+      <div class="hitung kurs">
+        <div>
+          <p class="label-utama">You convert</p>
+          <div id="utama"></div>
+          <p class="catatan" id="kurs-status" role="status">Getting the latest rates…</p>
+          <p class="catatan">Sources: <a href="https://www.coinbase.com/" rel="noopener">Coinbase</a> and <a href="https://www.exchangerate-api.com" rel="noopener">Rates By Exchange Rate API</a>.</p>
         </div>
-        <noscript><p class="catatan">This calculator needs JavaScript.</p></noscript>
-        <ul class="nota daftar mata" id="daftar" aria-label="Currency list"></ul>
-        <p class="catatan" id="kurs-status" role="status">Getting the latest rates…</p>
-        <p class="catatan">Sources: <a href="https://www.coinbase.com/" rel="noopener">Coinbase</a> and <a href="https://www.exchangerate-api.com" rel="noopener">Rates By Exchange Rate API</a>.</p>
-      </form>
+        <div>
+          <p class="label-utama">You get</p>
+          <ul id="daftar" aria-label="Converted amounts"></ul>
+          <button class="tombol kedua" type="button" id="tambah" disabled>+ Add another currency</button>
+          <p class="catatan" id="jumlah-status" role="status"></p>
+        </div>
+      </div>
+      <dialog id="pilih-mata" aria-labelledby="judul-pilih">
+        <div class="kepala-dialog">
+          <h2 class="kecil" id="judul-pilih">Choose a currency</h2>
+          <button type="button" id="tutup" aria-label="Close">×</button>
+        </div>
+        <div class="isian">
+          <label for="cari">Search by code, name or country</label>
+          <input type="text" id="cari" maxlength="60" spellcheck="false" autocomplete="off" autocapitalize="off" enterkeyhint="search">
+        </div>
+        <p id="cari-kosong" role="status"></p>
+        <ul class="hasil-cari" id="hasil-cari"></ul>
+      </dialog>
       <template id="pola-mata">
-        <li>
-          <div>
-            <h3></h3>
-            <p class="rincian"></p>
-          </div>
-          <div class="waktu isian">
-            <input type="text" inputmode="decimal" maxlength="60">
+        <div class="kartu">
+          <button class="kode" type="button"><span></span></button>
+          <div class="nilai">
+            <input type="text" inputmode="decimal" maxlength="60" autocomplete="off">
             <small class="rasio"></small>
             <small class="galat" role="alert" hidden></small>
           </div>
-          <button type="button">×</button>
-        </li>
+          <button class="silang" type="button">×</button>
+        </div>
       </template>
     </section>
     <section class="lembar kuning">
@@ -150,7 +159,7 @@
         <div><h3>Why is my bank or money changer different?</h3>
         <p>This is the mid-market rate. Banks and money changers add a margin, so you usually get a little less when selling and pay a little more when buying.</p></div>
         <div><h3>How fresh are the rates?</h3>
-        <p>Main rates load when you open the page and again every minute. A few rarely traded currencies update once a day, and the result says so.</p></div>
+        <p>Main rates load when you open the page and again every minute. A few rarely traded currencies update once a day, and that is noted under the amount.</p></div>
         <div><h3>Which rate applies to IMEI tax?</h3>
         <p>Indonesian customs uses a weekly tax rate. Use the <a href="/en/imei-tax/">IMEI tax calculator</a>.</p></div>
       </div>

@@ -223,6 +223,35 @@ legend, .isian > label:not(.pilihan) { display: block; padding: 0; margin-bottom
 .uang .hitung { margin: 1rem 0 2.5rem; }
 .judul + p + .uang { margin-top: 3rem; }
 
+/* Currency cards: the first one is converted into all the others. */
+.label-utama { margin-bottom: .5rem; font-weight: 700; }
+#daftar { max-width: none; }
+.kurs #daftar { display: grid; gap: .75rem; padding: 0; list-style: none; }
+.kartu { display: grid; grid-template-columns: auto minmax(0, 1fr) 2.75rem; gap: .5rem; align-items: center; min-height: 6rem; padding: .6rem .25rem .6rem 1rem; background: var(--putih); border: 2px solid; }
+.kartu:focus-within { outline: 3px solid var(--tinta); outline-offset: 2px; }
+@media (min-width: 56.01rem) { .kurs > :first-child { position: sticky; top: 1.5rem; } }
+#utama .kartu { min-height: 7.5rem; background: var(--kuning); }
+.kartu .kode { display: flex; align-items: center; gap: .6rem; min-height: 2.75rem; padding: 0; border: 0; background: none; color: inherit; font: 700 1.375rem/1 Archivo, Arial, sans-serif; cursor: pointer; }
+.kartu .kode img { width: 2.25rem; height: 2.25rem; border-radius: 50%; }
+.kartu .kode::after { content: ""; width: .5rem; height: .5rem; margin-top: -.25rem; border: solid; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.kartu .kode:hover span { text-decoration: underline; }
+.kartu .nilai { text-align: right; }
+.kartu input { width: 100%; min-height: 2.75rem; padding: .35rem 0; border: 0; border-radius: 0; outline: 0; background: none; color: inherit; font: 700 1.625rem/1.2 Archivo, Arial, sans-serif; font-stretch: 85%; text-align: right; font-variant-numeric: tabular-nums; }
+#utama input { font-size: clamp(1.75rem, 3.4vw, 2.5rem); }
+.kartu small { display: block; font-size: .9375rem; line-height: 1.35; }
+.kartu small:is(:empty, [hidden]) { display: none; }
+.silang, #tutup { width: 2.75rem; height: 2.75rem; padding: 0; border: 0; background: none; color: inherit; font: 700 1.6rem/1 Archivo, Arial, sans-serif; cursor: pointer; }
+:is(.silang, #tutup):hover { color: var(--merah); }
+#pilih-mata { width: min(32rem, calc(100vw - 1.5rem)); height: min(40rem, calc(100dvh - 1.5rem)); padding: 1rem 1.25rem 1.25rem; border: 2px solid var(--tinta); background: var(--pink); color: var(--tinta); }
+#pilih-mata[open] { display: flex; flex-direction: column; }
+#pilih-mata::backdrop { background: rgb(22 32 107 / .6); }
+.kepala-dialog { display: flex; align-items: center; justify-content: space-between; margin-bottom: .75rem; }
+.kepala-dialog .kecil { margin: 0; }
+#pilih-mata .hasil-cari { flex: 1; min-height: 0; margin-top: .75rem; overflow-y: auto; }
+#pilih-mata .hasil-cari:not(:empty) { border-top: 2px solid; }
+#pilih-mata .hasil-cari button { display: flex; align-items: center; gap: .75rem; min-height: 3.25rem; }
+#pilih-mata .hasil-cari img { flex: none; width: 1.75rem; height: 1.75rem; border-radius: 50%; }
+
 /* Graph */
 #grafik { display: block; width: 100%; height: clamp(18rem, 60vh, 36rem); background: var(--putih); border: 2px solid; touch-action: pan-y; cursor: crosshair; }
 .baca-titik { max-width: none; min-height: 1.6em; margin-top: .75rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: pre-wrap; }
@@ -280,11 +309,6 @@ legend, .isian > label:not(.pilihan) { display: block; padding: 0; margin-bottom
 .daftar .tanggal { margin-top: .35rem; }
 .daftar button { width: 2.75rem; height: 2.75rem; border: 0; background: none; color: inherit; font: 700 1.75rem/1 Archivo, Arial, sans-serif; cursor: pointer; }
 .daftar button:hover { color: var(--merah); }
-.daftar:empty { display: none; }
-.daftar button:disabled { visibility: hidden; }
-.mata .isian input { text-align: right; }
-.mata small { text-align: right; }
-#kurs-dunia .hasil-cari { max-height: 18rem; overflow-y: auto; }
 
 .baca > * + * { margin-top: 1rem; }
 .baca > h2 + * { margin-top: 1.5rem; }
@@ -312,6 +336,7 @@ legend, .isian > label:not(.pilihan) { display: block; padding: 0; margin-bottom
 }
 @media (max-width: 44rem) {
   .kepala { gap: .25rem 1rem; }
+  .kartu small { font-size: .8125rem; }
   .menu nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .daftar li { grid-template-columns: minmax(0, 1fr) auto; }
   .daftar .waktu { grid-row: 2; grid-column: 1 / -1; min-width: 0; }
@@ -326,7 +351,10 @@ legend, .isian > label:not(.pilihan) { display: block; padding: 0; margin-bottom
   .menu summary { padding: 0 .5rem; font-size: .9375rem; }
   .kepala .menu nav a { font-size: 1.0625rem; }
   .judul { font-size: 2.2rem; }
-  .mata .isian input { padding-inline: .5rem; font-size: 1.0625rem; }
+  .kartu { gap: .25rem; padding-inline: .5rem 0; }
+  .kartu input, #utama input { font-size: 1.0625rem; }
+  .kartu .kode { gap: .35rem; font-size: 1.0625rem; }
+  .kartu .kode img { width: 1.6rem; height: 1.6rem; }
   .kunci { gap: .25rem; }
   .kunci button { font-size: 1.125rem; }
   .kunci.fungsi button { font-size: .75rem; font-stretch: 70%; }
@@ -339,6 +367,7 @@ legend, .isian > label:not(.pilihan) { display: block; padding: 0; margin-bottom
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .jam-angka span { animation: none; } }
 @media (max-width: 19rem) {
   .kalku { padding: .4rem; }
+  .kartu input, #utama input { font-size: .875rem; }
   .susun .total td { font-size: 1.2rem; }
   .susun td { font-size: 1rem; }
 }

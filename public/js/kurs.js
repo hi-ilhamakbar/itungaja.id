@@ -36,7 +36,7 @@ export async function ambilKurs(kode) {
 }
 
 // Replaced currencies that the sources still quote.
-const USANG = new Set(['BGN', 'HRK', 'SLL', 'ZWL']);
+const USANG = new Set(['ANG', 'BGN', 'HRK', 'SLL', 'ZWL']);
 
 /**
  * Merges live and daily "units per USD" into Map(code => { nilai, langsung }).
