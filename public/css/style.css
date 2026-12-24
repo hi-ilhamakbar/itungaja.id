@@ -280,6 +280,11 @@ legend, .isian > label:not(.pilihan) { display: block; padding: 0; margin-bottom
 .daftar .tanggal { margin-top: .35rem; }
 .daftar button { width: 2.75rem; height: 2.75rem; border: 0; background: none; color: inherit; font: 700 1.75rem/1 Archivo, Arial, sans-serif; cursor: pointer; }
 .daftar button:hover { color: var(--merah); }
+.daftar:empty { display: none; }
+.daftar button:disabled { visibility: hidden; }
+.mata .isian input { text-align: right; }
+.mata small { text-align: right; }
+#kurs-dunia .hasil-cari { max-height: 18rem; overflow-y: auto; }
 
 .baca > * + * { margin-top: 1rem; }
 .baca > h2 + * { margin-top: 1.5rem; }
@@ -321,6 +326,7 @@ legend, .isian > label:not(.pilihan) { display: block; padding: 0; margin-bottom
   .menu summary { padding: 0 .5rem; font-size: .9375rem; }
   .kepala .menu nav a { font-size: 1.0625rem; }
   .judul { font-size: 2.2rem; }
+  .mata .isian input { padding-inline: .5rem; font-size: 1.0625rem; }
   .kunci { gap: .25rem; }
   .kunci button { font-size: 1.125rem; }
   .kunci.fungsi button { font-size: .75rem; font-stretch: 70%; }

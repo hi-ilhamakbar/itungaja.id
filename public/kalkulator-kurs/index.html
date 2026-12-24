@@ -5,7 +5,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://api.coinbase.com https://open.er-api.com; form-action 'self'; base-uri 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kalkulator Kurs Mata Uang Dunia Terbaru</title>
-  <meta name="description" content="Ubah nilai antar lebih dari 150 mata uang dunia dengan kurs pasar terbaru yang diperbarui otomatis. Rupiah, dolar, euro, yen, dan lainnya.">
+  <meta name="description" content="Bandingkan sampai 10 mata uang sekaligus dari 150 lebih mata uang dunia. Kurs pasar terbaru untuk rupiah, dolar, ringgit, euro, yen, dan lainnya.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://itungaja.id/kalkulator-kurs/">
   <link rel="alternate" hreflang="id" href="https://itungaja.id/kalkulator-kurs/">
@@ -17,7 +17,7 @@
   <meta property="og:locale" content="id_ID">
   <meta property="og:locale:alternate" content="en_GB">
   <meta property="og:title" content="Kalkulator Kurs Mata Uang Dunia Terbaru">
-  <meta property="og:description" content="Ubah nilai antar lebih dari 150 mata uang dunia dengan kurs pasar terbaru yang diperbarui otomatis. Rupiah, dolar, euro, yen, dan lainnya.">
+  <meta property="og:description" content="Bandingkan sampai 10 mata uang sekaligus dari 150 lebih mata uang dunia. Kurs pasar terbaru untuk rupiah, dolar, ringgit, euro, yen, dan lainnya.">
   <meta property="og:image" content="https://itungaja.id/og/kalkulator-kurs.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -39,7 +39,7 @@
       "@type": "WebApplication",
       "name": "Kalkulator kurs dunia",
       "url": "https://itungaja.id/kalkulator-kurs/",
-      "description": "Ubah nilai antar lebih dari 150 mata uang dunia dengan kurs pasar terbaru yang diperbarui otomatis. Rupiah, dolar, euro, yen, dan lainnya.",
+      "description": "Bandingkan sampai 10 mata uang sekaligus dari 150 lebih mata uang dunia. Kurs pasar terbaru untuk rupiah, dolar, ringgit, euro, yen, dan lainnya.",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "Any",
       "inLanguage": "id",
@@ -113,28 +113,36 @@
   <main id="isi">
     <section class="lembar">
       <h1 class="judul">Kalkulator kurs dunia</h1>
-      <p>Pilih dua mata uang dan isi jumlahnya. Kurs pasar diambil otomatis dan diperbarui tiap menit selama halaman ini terbuka.</p>
-      <div class="hitung">
-        <form autocomplete="off">
-          <div class="isian"><label for="jumlah">Jumlah</label><input type="text" inputmode="decimal" id="jumlah" value="100" maxlength="60" aria-describedby="jumlah-galat"><small class="galat" id="jumlah-galat" role="alert" hidden></small></div>
-          <div class="isian"><label for="dari">Dari</label><select id="dari" name="dari" disabled><option>USD</option></select></div>
-          <div class="isian"><label for="ke">Ke</label><select id="ke" name="ke" disabled><option>IDR</option></select></div>
-          <div class="deret"><button class="tombol kedua" type="button" id="tukar">Tukar arah</button></div>
-          <noscript><p class="catatan">Kalkulator ini butuh JavaScript.</p></noscript>
-        </form>
-        <div class="nota">
-          <table class="susun">
-            <caption>Hitungannya</caption>
-            <tr><th scope="row" id="label-asal">Jumlah</th><td data-nilai="asal">–</td><td></td></tr>
-            <tr><th scope="row" id="label-kurs">Kurs</th><td data-nilai="kurs">–</td><td>×</td></tr>
-            <tr class="garis total"><th scope="row" id="label-hasil">Hasil</th><td data-nilai="hasil" aria-live="polite">–</td><td></td></tr>
-          </table>
-          <p class="catatan" id="balik"></p>
-          <p class="catatan" id="harian" hidden>Salah satu mata uang ini hanya punya kurs harian, jadi bisa tertinggal sampai satu hari.</p>
-          <p class="catatan" id="status" role="status">Mengambil kurs terbaru…</p>
-          <p class="catatan">Sumber: <a href="https://www.coinbase.com/" rel="noopener">Coinbase</a> dan <a href="https://www.exchangerate-api.com" rel="noopener">Rates By Exchange Rate API</a>.</p>
+      <p>Isi jumlah di salah satu mata uang, dan yang lain langsung ikut terhitung. Tambah atau hapus mata uang, sampai 10 sekaligus.</p>
+      <form id="kurs-dunia" autocomplete="off">
+        <div class="zona-alat">
+          <div class="isian">
+            <label for="cari">Tambah mata uang</label>
+            <input type="text" id="cari" name="cari" maxlength="60" spellcheck="false" autocapitalize="off" enterkeyhint="search" aria-describedby="cari-bantu jumlah-status" disabled>
+            <ul class="hasil-cari" id="hasil-cari"></ul>
+            <small id="jumlah-status" role="status"></small>
+            <small id="cari-bantu">Ketik kode, nama mata uang, atau negaranya, misalnya JPY, euro, atau Thailand.</small>
+          </div>
         </div>
-      </div>
+        <noscript><p class="catatan">Kalkulator ini butuh JavaScript.</p></noscript>
+        <ul class="nota daftar mata" id="daftar" aria-label="Daftar mata uang"></ul>
+        <p class="catatan" id="kurs-status" role="status">Mengambil kurs terbaru…</p>
+        <p class="catatan">Sumber: <a href="https://www.coinbase.com/" rel="noopener">Coinbase</a> dan <a href="https://www.exchangerate-api.com" rel="noopener">Rates By Exchange Rate API</a>.</p>
+      </form>
+      <template id="pola-mata">
+        <li>
+          <div>
+            <h3></h3>
+            <p class="rincian"></p>
+          </div>
+          <div class="waktu isian">
+            <input type="text" inputmode="decimal" maxlength="60">
+            <small class="rasio"></small>
+            <small class="galat" role="alert" hidden></small>
+          </div>
+          <button type="button">×</button>
+        </li>
+      </template>
     </section>
     <section class="lembar kuning">
       <h2>Yang sering ditanyakan</h2>

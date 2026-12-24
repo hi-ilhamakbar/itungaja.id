@@ -47,8 +47,8 @@ export const HALAMAN = [
   {
     grup: 1, cepat: true, js: 'kurs-dunia', connect: KURS, url: ['/kalkulator-kurs/', '/en/currency-converter/'], label: ['Kurs', 'Currency'], og: [['Kalkulator', 'kurs', 'dunia.'], ['Currency', 'converter.']], kategori: 'FinanceApplication',
     title: ['Kalkulator Kurs Mata Uang Dunia Terbaru', 'Currency Converter with Live World Exchange Rates'],
-    desc: ['Ubah nilai antar lebih dari 150 mata uang dunia dengan kurs pasar terbaru yang diperbarui otomatis. Rupiah, dolar, euro, yen, dan lainnya.', 'Convert between more than 150 world currencies using market rates that refresh automatically. Rupiah, dollar, euro, yen and more.'],
-    ringkas: ['Lebih dari 150 mata uang dengan kurs pasar terbaru.', 'More than 150 currencies at the latest market rates.'],
+    desc: ['Bandingkan sampai 10 mata uang sekaligus dari 150 lebih mata uang dunia. Kurs pasar terbaru untuk rupiah, dolar, ringgit, euro, yen, dan lainnya.', 'Compare up to 10 currencies at once from more than 150 worldwide, at the latest market rates. Rupiah, dollar, ringgit, euro, yen and more.'],
+    ringkas: ['Bandingkan sampai 10 mata uang dengan kurs terbaru.', 'Compare up to 10 currencies at the latest rates.'],
   },
   {
     grup: 1, js: 'keuangan-ui', url: ['/kalkulator-keuangan/', '/en/financial-calculator/'], label: ['Keuangan', 'Financial'], og: [['Kalkulator', 'keuangan.'], ['Financial', 'calculator.']], kategori: 'FinanceApplication',

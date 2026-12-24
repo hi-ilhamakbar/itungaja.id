@@ -5,7 +5,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://api.coinbase.com https://open.er-api.com; form-action 'self'; base-uri 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Currency Converter with Live World Exchange Rates</title>
-  <meta name="description" content="Convert between more than 150 world currencies using market rates that refresh automatically. Rupiah, dollar, euro, yen and more.">
+  <meta name="description" content="Compare up to 10 currencies at once from more than 150 worldwide, at the latest market rates. Rupiah, dollar, ringgit, euro, yen and more.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://itungaja.id/en/currency-converter/">
   <link rel="alternate" hreflang="id" href="https://itungaja.id/kalkulator-kurs/">
@@ -17,7 +17,7 @@
   <meta property="og:locale" content="en_GB">
   <meta property="og:locale:alternate" content="id_ID">
   <meta property="og:title" content="Currency Converter with Live World Exchange Rates">
-  <meta property="og:description" content="Convert between more than 150 world currencies using market rates that refresh automatically. Rupiah, dollar, euro, yen and more.">
+  <meta property="og:description" content="Compare up to 10 currencies at once from more than 150 worldwide, at the latest market rates. Rupiah, dollar, ringgit, euro, yen and more.">
   <meta property="og:image" content="https://itungaja.id/og/en-currency-converter.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -39,7 +39,7 @@
       "@type": "WebApplication",
       "name": "Currency converter",
       "url": "https://itungaja.id/en/currency-converter/",
-      "description": "Convert between more than 150 world currencies using market rates that refresh automatically. Rupiah, dollar, euro, yen and more.",
+      "description": "Compare up to 10 currencies at once from more than 150 worldwide, at the latest market rates. Rupiah, dollar, ringgit, euro, yen and more.",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "Any",
       "inLanguage": "en",
@@ -113,28 +113,36 @@
   <main id="isi">
     <section class="lembar">
       <h1 class="judul">World currency converter</h1>
-      <p>Pick two currencies and enter an amount. Market rates load automatically and refresh every minute while this page is open.</p>
-      <div class="hitung">
-        <form autocomplete="off">
-          <div class="isian"><label for="jumlah">Amount</label><input type="text" inputmode="decimal" id="jumlah" value="100" maxlength="60" aria-describedby="jumlah-galat"><small class="galat" id="jumlah-galat" role="alert" hidden></small></div>
-          <div class="isian"><label for="dari">From</label><select id="dari" name="dari" disabled><option>USD</option></select></div>
-          <div class="isian"><label for="ke">To</label><select id="ke" name="ke" disabled><option>IDR</option></select></div>
-          <div class="deret"><button class="tombol kedua" type="button" id="tukar">Swap</button></div>
-          <noscript><p class="catatan">This calculator needs JavaScript.</p></noscript>
-        </form>
-        <div class="nota">
-          <table class="susun">
-            <caption>The sum</caption>
-            <tr><th scope="row" id="label-asal">Amount</th><td data-nilai="asal">–</td><td></td></tr>
-            <tr><th scope="row" id="label-kurs">Rate</th><td data-nilai="kurs">–</td><td>×</td></tr>
-            <tr class="garis total"><th scope="row" id="label-hasil">Result</th><td data-nilai="hasil" aria-live="polite">–</td><td></td></tr>
-          </table>
-          <p class="catatan" id="balik"></p>
-          <p class="catatan" id="harian" hidden>One of these currencies only has a daily rate, so it can be up to a day old.</p>
-          <p class="catatan" id="status" role="status">Getting the latest rates…</p>
-          <p class="catatan">Sources: <a href="https://www.coinbase.com/" rel="noopener">Coinbase</a> and <a href="https://www.exchangerate-api.com" rel="noopener">Rates By Exchange Rate API</a>.</p>
+      <p>Enter an amount in any currency and the others update at once. Add or remove currencies, up to 10 at a time.</p>
+      <form id="kurs-dunia" autocomplete="off">
+        <div class="zona-alat">
+          <div class="isian">
+            <label for="cari">Add a currency</label>
+            <input type="text" id="cari" name="cari" maxlength="60" spellcheck="false" autocapitalize="off" enterkeyhint="search" aria-describedby="cari-bantu jumlah-status" disabled>
+            <ul class="hasil-cari" id="hasil-cari"></ul>
+            <small id="jumlah-status" role="status"></small>
+            <small id="cari-bantu">Type a code, currency name or country, such as JPY, euro or Thai.</small>
+          </div>
         </div>
-      </div>
+        <noscript><p class="catatan">This calculator needs JavaScript.</p></noscript>
+        <ul class="nota daftar mata" id="daftar" aria-label="Currency list"></ul>
+        <p class="catatan" id="kurs-status" role="status">Getting the latest rates…</p>
+        <p class="catatan">Sources: <a href="https://www.coinbase.com/" rel="noopener">Coinbase</a> and <a href="https://www.exchangerate-api.com" rel="noopener">Rates By Exchange Rate API</a>.</p>
+      </form>
+      <template id="pola-mata">
+        <li>
+          <div>
+            <h3></h3>
+            <p class="rincian"></p>
+          </div>
+          <div class="waktu isian">
+            <input type="text" inputmode="decimal" maxlength="60">
+            <small class="rasio"></small>
+            <small class="galat" role="alert" hidden></small>
+          </div>
+          <button type="button">×</button>
+        </li>
+      </template>
     </section>
     <section class="lembar kuning">
       <h2>Common questions</h2>
