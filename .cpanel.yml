@@ -1,0 +1,6 @@
+---
+deployment:
+  tasks:
+    # Document root of itungaja.id. Never point this at public_html itself: other domains live there.
+    - export DEPLOYPATH="$HOME/public_html/itungaja.id/"
+    - /bin/cp -R public/. "$DEPLOYPATH"

@@ -1,0 +1,160 @@
+@font-face {
+  font-family: Archivo;
+  src: url(/fonts/archivo.woff2) format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+/* Colours follow the three sheets of a carbon-copy receipt book: white, pink, yellow. */
+:root {
+  --tinta: #16206b;
+  --merah: #b3122f;
+  --pink: #f8c3cd;
+  --kuning: #ffe07a;
+  --putih: #fff;
+  --tepi: clamp(1.25rem, 5vw, 4.5rem);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--pink);
+  color: var(--tinta);
+  font: 400 1.0625rem/1.6 Archivo, "Helvetica Neue", Arial, sans-serif;
+}
+a { color: inherit; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: .14em; }
+:focus-visible { outline: 3px solid var(--merah); outline-offset: 3px; }
+h1, h2, h3 { margin: 0; line-height: 1.05; text-wrap: balance; }
+h1, h2 { font-stretch: 76%; font-weight: 800; letter-spacing: -.012em; }
+h1 { font-size: clamp(3.1rem, 8.4vw, 7rem); line-height: .92; }
+h2 { font-size: clamp(2rem, 4.4vw, 3.4rem); }
+h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.25; }
+p, ul, ol { margin: 0; max-width: 62ch; }
+
+.lompat { position: absolute; left: -99rem; }
+.lompat:focus { left: 1rem; top: 1rem; z-index: 1; padding: .5rem 1rem; background: var(--putih); }
+
+.kepala {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .25rem 2rem;
+  padding: .75rem var(--tepi);
+  background: var(--putih);
+  border-bottom: 2px solid;
+}
+.kepala img { display: block; width: auto; height: 2.25rem; }
+.kepala nav { display: flex; gap: 1.5rem; }
+.kepala nav a { padding: .6rem 0; font-weight: 600; text-decoration: none; }
+.kepala nav a:hover, .kepala nav a[aria-current] { text-decoration: underline; text-decoration-thickness: .14em; }
+
+.lembar { padding: clamp(3rem, 7vw, 6rem) var(--tepi); }
+.putih { background: var(--putih); }
+.kuning { background: var(--kuning); }
+
+.pembuka {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: center;
+}
+.pembuka h1 + p { margin-top: 1.5rem; max-width: 44ch; font-size: 1.1875rem; }
+.tombol {
+  display: inline-block;
+  margin-top: 2rem;
+  padding: .9rem 1.5rem;
+  background: var(--tinta);
+  color: var(--putih);
+  font-weight: 700;
+  text-decoration: none;
+}
+.tombol:hover { background: var(--merah); }
+
+/* Column arithmetic, written the way it is taught in primary school. */
+.susun { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.susun caption { padding-bottom: .75rem; text-align: left; font-weight: 600; }
+.susun th { padding: .4rem 1rem .4rem 0; text-align: left; font-weight: 400; line-height: 1.3; }
+.susun td {
+  padding: .4rem 0;
+  text-align: right;
+  white-space: nowrap;
+  font-size: clamp(1.3rem, 2.6vw, 2rem);
+  font-weight: 600;
+  font-stretch: 85%;
+  line-height: 1.2;
+}
+.susun td:last-child { width: 1.2em; padding-left: .3em; color: var(--merah); }
+.susun .garis > * { border-top: 2px solid; border-color: var(--tinta); }
+/* A new sum starts here, so the taxable value above is not part of it. */
+.susun .mulai > * { padding-top: 1.75rem; }
+.susun .total > * { padding-top: .7rem; padding-bottom: .7rem; border-bottom: 7px double var(--tinta); font-weight: 800; }
+.susun .total td { font-size: clamp(1.8rem, 4.4vw, 3.1rem); }
+.nota { padding: clamp(1.25rem, 3vw, 2.25rem); background: var(--putih); border: 2px solid; }
+.catatan { margin-top: 1rem; font-size: .9375rem; }
+
+.rumus { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 2rem clamp(2rem, 6vw, 6rem); }
+.rumus-link { display: block; padding: 1.25rem 0; border-block: 2px solid; text-decoration: none; }
+.rumus-link h3 { font-size: clamp(1.5rem, 3vw, 2.25rem); font-stretch: 85%; text-decoration: underline; text-decoration-thickness: .08em; }
+.rumus-link:hover h3 { color: var(--merah); }
+.rumus-link p { margin-top: .5rem; }
+.rumus-link + p { margin-top: 1.25rem; }
+
+.trik { padding: 2rem 0; border-top: 2px solid; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 6vw, 6rem); }
+h2 + .trik { margin-top: 2.5rem; }
+.trik h3 + p { margin-top: .6rem; }
+
+.hitung { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(2rem, 5vw, 5rem); margin-top: 3rem; align-items: start; }
+.judul { font-size: clamp(2.7rem, 6.4vw, 5.25rem); }
+.judul + p { margin-top: 1.25rem; font-size: 1.1875rem; }
+fieldset { margin: 0; padding: 0; border: 0; }
+legend, .isian > label:not(.pilihan) { display: block; padding: 0; margin-bottom: .4rem; font-weight: 700; }
+.isian + .isian { margin-top: 1.75rem; }
+.isian :is(input[type="text"], select) {
+  width: 100%;
+  padding: .7rem .9rem;
+  border: 2px solid var(--tinta);
+  border-radius: 0;
+  background: var(--putih);
+  color: inherit;
+  font: 600 1.5rem/1.2 Archivo, Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.isian select { font-size: 1.1875rem; }
+.isian input[aria-invalid="true"] { border-color: var(--merah); }
+.isian :is(input, select):focus-visible { outline-color: var(--tinta); }
+.isian small { display: block; margin-top: .4rem; font-size: .9375rem; line-height: 1.45; }
+.isian .galat { color: #8c0a22; font-weight: 700; }
+.isian[hidden], .isian [hidden] { display: none; }
+.pilihan { display: flex; gap: .7rem; align-items: flex-start; padding: .5rem 0; cursor: pointer; line-height: 1.4; }
+.pilihan input { flex: none; width: 1.25rem; height: 1.25rem; margin: .1rem 0 0; accent-color: var(--tinta); }
+
+.baca > * + * { margin-top: 1rem; }
+.baca > h2 + * { margin-top: 1.5rem; }
+.baca > h3 { margin-top: 2rem; }
+.baca li + li { margin-top: .5rem; }
+.baca li::marker { font-weight: 700; }
+.dua { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4rem clamp(2rem, 6vw, 6rem); }
+.tanya { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem clamp(2rem, 6vw, 6rem); margin-top: 2.5rem; }
+.tanya p { margin-top: .5rem; }
+.contoh { overflow-x: auto; }
+.contoh table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.contoh caption { padding-bottom: .75rem; text-align: left; }
+.contoh :is(th, td) { padding: .7rem 0 .7rem 1rem; border-top: 1px solid; text-align: right; vertical-align: bottom; line-height: 1.3; }
+.contoh :is(th, td):first-child { padding-left: 0; text-align: left; }
+
+.kaki { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 3rem; padding: 2.5rem var(--tepi); background: var(--tinta); color: var(--putih); }
+.kaki :focus-visible { outline-color: var(--kuning); }
+
+@media (max-width: 56rem) {
+  .pembuka, .rumus, .trik, .hitung, .dua, .tanya { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 26rem) {
+  .kepala { gap: .25rem 1rem; }
+  .kepala img { height: 1.8rem; }
+  .kepala nav { gap: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

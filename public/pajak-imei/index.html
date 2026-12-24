@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://api.coinbase.com https://open.er-api.com; form-action 'self'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalkulator Pajak IMEI: Hitung Biaya Daftar HP Luar Negeri</title>
+  <meta name="description" content="Hitung pajak IMEI HP dari luar negeri: bea masuk 10%, PPN 11%, dan pembebasan US$500. Lengkap dengan rumus, contoh, dan syarat daftar di Bea Cukai.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://itungaja.id/pajak-imei/">
+  <link rel="alternate" hreflang="id" href="https://itungaja.id/pajak-imei/">
+  <link rel="alternate" hreflang="en" href="https://itungaja.id/en/imei-tax/">
+  <link rel="alternate" hreflang="x-default" href="https://itungaja.id/pajak-imei/">
+  <meta property="og:url" content="https://itungaja.id/pajak-imei/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="itungaja">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:title" content="Kalkulator Pajak IMEI: Hitung Biaya Daftar HP Luar Negeri">
+  <meta property="og:description" content="Hitung pajak IMEI HP dari luar negeri: bea masuk 10%, PPN 11%, dan pembebasan US$500. Lengkap dengan rumus, contoh, dan syarat daftar di Bea Cukai.">
+  <meta property="og:image" content="https://itungaja.id/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="itungaja: itung aja dulu, baru beli.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/imei.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Kalkulator Pajak IMEI",
+      "url": "https://itungaja.id/pajak-imei/",
+      "description": "Hitung pajak IMEI HP dari luar negeri: bea masuk 10%, PPN 11%, dan pembebasan US$500. Lengkap dengan rumus, contoh, dan syarat daftar di Bea Cukai.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "id",
+      "dateModified": "2026-12-24",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "IDR"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Beranda",
+          "item": "https://itungaja.id/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Pajak IMEI",
+          "item": "https://itungaja.id/pajak-imei/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="lompat" href="#isi">Langsung ke isi</a>
+  <header class="kepala">
+    <a href="/"><img src="/logo.svg" width="157" height="36" alt="itungaja, ke beranda"></a>
+    <nav aria-label="Menu utama">
+      <a href="/pajak-imei/" aria-current="page">Pajak IMEI</a>
+      <a href="/#trik">Trik hitung</a>
+      <a href="/en/imei-tax/" hreflang="en" lang="en" aria-label="EN, English version">EN</a>
+    </nav>
+  </header>
+  <main id="isi">
+    <section class="lembar">
+      <h1 class="judul">Kalkulator pajak IMEI</h1>
+      <p>Pilih mata uang dan isi harga HP yang kamu beli di luar negeri. Kursnya terisi otomatis, lalu bea masuk dan PPN untuk mendaftarkan IMEI-nya langsung terhitung.</p>
+      <div class="hitung">
+        <form id="kalkulator" autocomplete="off">
+          <div class="isian">
+            <label for="mata">Mata uang</label>
+            <select id="mata" name="mata">
+                <option value="AUD">AUD – Dolar Australia</option>
+                <option value="CAD">CAD – Dolar Kanada</option>
+                <option value="CNY">CNY – Yuan Tiongkok</option>
+                <option value="EUR">EUR – Euro</option>
+                <option value="GBP">GBP – Pound Inggris</option>
+                <option value="HKD">HKD – Dolar Hong Kong</option>
+                <option value="JPY">JPY – Yen Jepang</option>
+                <option value="MYR">MYR – Ringgit Malaysia</option>
+                <option value="SGD">SGD – Dolar Singapura</option>
+                <option value="THB">THB – Baht Thailand</option>
+                <option value="USD" selected>USD – Dolar AS</option>
+            </select>
+          </div>
+          <div class="isian">
+            <label for="harga">Harga HP</label>
+            <input type="text" inputmode="decimal" id="harga" name="harga" value="1.000" maxlength="13" aria-describedby="harga-bantu harga-galat">
+            <small id="harga-bantu">Dalam mata uang yang dipilih. Bawa dua HP? Jumlahkan harganya.</small>
+            <small class="galat" id="harga-galat" role="alert" hidden>Isi harga dari 1 sampai 10.000.000, misalnya 1.299.</small>
+          </div>
+          <div class="isian">
+            <label for="kurs" id="kurs-label">Kurs USD ke rupiah</label>
+            <input type="text" inputmode="decimal" id="kurs" name="kurs" maxlength="12" aria-describedby="kurs-status kurs-bantu kurs-galat">
+            <small id="kurs-status" role="status">Mengambil kurs terbaru…</small>
+            <small id="kurs-bantu">Bea Cukai memakai kurs pajak mingguan, bukan kurs pasar. Supaya lebih tepat, ganti dengan <a href="https://fiskal.kemenkeu.go.id/informasi-publik/kurs-pajak" rel="noopener">kurs pajak minggu ini</a>.</small>
+            <small class="galat" id="kurs-galat" role="alert" hidden>Isi kurs dari 10 sampai 100.000, misalnya 18.155.</small>
+          </div>
+          <div class="isian" id="isian-usd" hidden>
+            <label for="usd">Kurs USD ke rupiah</label>
+            <input type="text" inputmode="decimal" id="usd" name="usd" maxlength="12" aria-describedby="usd-bantu usd-galat">
+            <small id="usd-bantu">Dipakai untuk menghitung bebas pajak US$500.</small>
+            <small class="galat" id="usd-galat" role="alert" hidden>Isi kurs dari 10 sampai 100.000, misalnya 18.155.</small>
+          </div>
+          <fieldset class="isian">
+            <legend>Daftar IMEI di mana?</legend>
+            <label class="pilihan"><input type="radio" name="tempat" value="bandara" checked> Di bandara, sebelum keluar dari area Bea Cukai</label>
+            <label class="pilihan"><input type="radio" name="tempat" value="kantor"> Di kantor Bea Cukai, setelah keluar bandara</label>
+          </fieldset>
+          <noscript><p class="catatan">Kalkulator ini butuh JavaScript. Tanpa itu, pakai rumus di bawah.</p></noscript>
+        </form>
+        <div class="nota" id="hasil">
+        <table class="susun">
+          <caption>Hitungannya, dalam rupiah</caption>
+          <tr><th scope="row">Harga HP</th><td data-nilai="harga">–</td><td></td></tr>
+          <tr><th scope="row">Bebas pajak US$500</th><td data-nilai="pembebasan">–</td><td>−</td></tr>
+          <tr class="garis"><th scope="row">Yang kena pajak</th><td data-nilai="nilaiPabean">–</td><td></td></tr>
+          <tr class="mulai"><th scope="row">Bea masuk 10%</th><td data-nilai="beaMasuk">–</td><td></td></tr>
+          <tr><th scope="row">PPN 11%</th><td data-nilai="ppn">–</td><td>+</td></tr>
+          <tr class="garis total"><th scope="row">Bayar ke Bea Cukai</th><td data-nilai="total" aria-live="polite">–</td><td></td></tr>
+        </table>
+          <p class="catatan"><strong>Perhitungan ini hanya merupakan estimasi. Nilai aktual akan ditentukan oleh petugas Bea Cukai.</strong></p>
+          <p class="catatan">Bea masuk dan PPN dibulatkan ke atas per seribu rupiah.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lembar putih dua">
+      <div class="baca">
+      <h2>Rumus pajak IMEI</h2>
+      <ol>
+        <li>Ubah harga HP ke rupiah: harga × kurs pajak.</li>
+        <li>Kurangi US$500 × kurs, kalau daftar di bandara. Sisanya disebut nilai pabean.</li>
+        <li>Bea masuk = 10% × nilai pabean.</li>
+        <li>PPN = 11% × (nilai pabean + bea masuk). Tarif resminya 12% dengan dasar 11/12, jadi efektifnya 11%.</li>
+        <li>Total = bea masuk + PPN.</li>
+      </ol>
+      <p>Pendaftaran IMEI-nya sendiri gratis. Sejak PMK 34 Tahun 2025 berlaku pada 6 Juni 2025, PPh Pasal 22 tidak lagi dipungut untuk barang pribadi penumpang.</p>
+      <h3>Cara cepat di kepala</h3>
+      <p>Ambil kelebihan di atas US$500, lalu kalikan 22%. HP US$1.000 berarti kelebihannya US$500, jadi pajaknya kira-kira US$110.</p>
+      <h3>Kurs mana yang dipakai?</h3>
+      <p>Kalkulator mengisi kurs pasar terbaru. Tagihan Bea Cukai memakai kurs pajak yang ditetapkan Kementerian Keuangan tiap minggu, jadi hasilnya bisa sedikit berbeda.</p>
+      </div>
+
+      <div class="baca">
+      <h2>Contoh pajak menurut harga HP</h2>
+      <div class="contoh" tabindex="0" role="region" aria-label="Tabel contoh pajak IMEI">
+        <table>
+          <caption>Dalam rupiah, dengan kurs Rp18.155 per dolar</caption>
+          <thead><tr><th scope="col">Harga HP</th><th scope="col">Daftar di bandara</th><th scope="col">Daftar di kantor Bea Cukai</th></tr></thead>
+          <tbody>
+            <tr data-usd="500"><th scope="row">US$500</th><td>0</td><td>2.007.000</td></tr>
+            <tr data-usd="800"><th scope="row">US$800</th><td>1.205.000</td><td>3.211.000</td></tr>
+            <tr data-usd="1000"><th scope="row">US$1.000</th><td>2.007.000</td><td>4.013.000</td></tr>
+            <tr data-usd="1500"><th scope="row">US$1.500</th><td>4.013.000</td><td>6.020.000</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Selisihnya besar, jadi daftarkan sebelum keluar bandara.</p>
+      </div>
+    </section>
+
+    <section class="lembar kuning">
+      <h2>Yang sering ditanyakan</h2>
+      <div class="tanya">
+      <div><h3>HP di bawah US$500 kena pajak?</h3>
+      <p>Tidak, asal untuk pemakaian pribadi dan IMEI-nya didaftarkan di bandara. Kalau didaftarkan setelah keluar bandara, seluruh harganya kena pajak.</p></div>
+      <div><h3>US$500 itu per HP atau per orang?</h3>
+      <p>Per orang untuk setiap kedatangan, dan dihitung bersama barang bawaan lain yang kamu beli. Satu orang bisa mendaftarkan paling banyak dua perangkat.</p></div>
+      <div><h3>Sampai kapan bisa daftar?</h3>
+      <p>Paling lambat 60 hari sejak kamu tiba di Indonesia, di kantor Bea Cukai terdekat.</p></div>
+      <div><h3>Kalau HP-nya dikirim lewat ekspedisi?</h3>
+      <p>Pendaftaran IMEI diurus pos atau perusahaan jasa kirimannya, dan tarifnya berbeda. Kalkulator ini hanya untuk HP yang kamu bawa sendiri.</p></div>
+      <div><h3>Beli HP bekas eks luar negeri di Indonesia, bisa daftar?</h3>
+      <p>Bea Cukai tidak melayani pendaftaran untuk HP bekas yang dibeli di dalam negeri. Cek status IMEI-nya sebelum membayar.</p></div>
+      <div><h3>Dari mana aturan ini?</h3>
+      <p>PMK 34 Tahun 2025 tentang barang bawaan penumpang. Halaman ini terakhir diperbarui <time datetime="2026-12-24">24 Desember 2026</time>. Untuk angka pasti, tanya Bravo Bea Cukai di <a href="tel:1500225">1500225</a> atau buka <a href="https://www.beacukai.go.id/" rel="noopener">beacukai.go.id</a>.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer class="kaki">
+    <p>itungaja.id. Hasil hitungan di sini perkiraan, bukan tagihan resmi.</p>
+    <p><a href="/pajak-imei/">Kalkulator pajak IMEI</a></p>
+  </footer>
+</body>
+</html>
