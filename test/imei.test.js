@@ -42,12 +42,14 @@ test('reads Indonesian and English number formats', () => {
   for (const t of ['', '-5', '1e3', '12.34.56', 'abc', '<b>']) assert.ok(Number.isNaN(bacaAngka(t)), t);
 });
 
-test('example table on the page matches the calculator', () => {
-  const html = readFileSync(new URL('../public/pajak-imei/index.html', import.meta.url), 'utf8');
-  const rows = [...html.matchAll(/<tr data-usd="(\d+)">.*?<td>([\d.]+)<\/td><td>([\d.]+)<\/td><\/tr>/g)];
-  assert.equal(rows.length, 4);
-  for (const [, usd, bandara, kantor] of rows) {
-    assert.equal(bacaAngka(bandara), hitungImei(+usd, 18155, 18155, true).total);
-    assert.equal(bacaAngka(kantor), hitungImei(+usd, 18155, 18155, false).total);
-  }
-});
+for (const path of ['pajak-imei', 'en/imei-tax']) {
+  test(`example table on ${path} matches the calculator`, () => {
+    const html = readFileSync(new URL(`../public/${path}/index.html`, import.meta.url), 'utf8');
+    const rows = [...html.matchAll(/<tr data-usd="(\d+)">.*?<td>([\d.,]+)<\/td><td>([\d.,]+)<\/td><\/tr>/g)];
+    assert.equal(rows.length, 4);
+    for (const [, usd, bandara, kantor] of rows) {
+      assert.equal(bacaAngka(bandara), hitungImei(+usd, 18155, 18155, true).total);
+      assert.equal(bacaAngka(kantor), hitungImei(+usd, 18155, 18155, false).total);
+    }
+  });
+}

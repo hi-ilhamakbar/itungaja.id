@@ -1,0 +1,6 @@
+---
+deployment:
+  tasks:
+    # Change this path if the domain is an addon domain with its own document root.
+    - export DEPLOYPATH="$HOME/public_html/"
+    - /bin/cp -R public/. "$DEPLOYPATH"

@@ -5,7 +5,23 @@ const form = document.querySelector('#kalkulator');
 const hasil = document.querySelector('#hasil');
 const status = document.querySelector('#kurs-status');
 const { harga, mata, kurs, usd, tempat } = form.elements;
-const rupiah = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 2 });
+const teks = {
+  id: {
+    lokal: 'id-ID',
+    label: (kode) => `Kurs ${kode} ke rupiah`,
+    awal: 'Kurs pasar dari ',
+    akhir: (jam, harian) => `${harian ? ' (diperbarui harian)' : ''}, diambil ${jam}.`,
+    gagal: 'Kurs otomatis gagal diambil. Isi sendiri, atau muat ulang halaman.',
+  },
+  en: {
+    lokal: 'en-GB',
+    label: (kode) => `${kode} to rupiah rate`,
+    awal: 'Market rate from ',
+    akhir: (jam, harian) => `${harian ? ' (updated daily)' : ''}, fetched ${jam}.`,
+    gagal: 'Could not get the rate. Enter it yourself, or reload the page.',
+  },
+}[document.documentElement.lang];
+const rupiah = new Intl.NumberFormat(teks.lokal, { maximumFractionDigits: 2 });
 let kursPasar = null;
 let memuat = true;
 
@@ -21,7 +37,7 @@ function ambil(input, min, maks) {
 
 function perbarui() {
   const pakaiUsd = mata.value === 'USD';
-  document.querySelector('#kurs-label').textContent = `Kurs ${mata.value} ke rupiah`;
+  document.querySelector('#kurs-label').textContent = teks.label(mata.value);
   document.querySelector('#isian-usd').hidden = pakaiUsd;
   const nilaiHarga = ambil(harga, 1, 10_000_000);
   const nilaiKurs = ambil(kurs, KURS_MIN, KURS_MAKS);
@@ -55,10 +71,10 @@ try {
   sumber.href = data.situs;
   sumber.rel = 'noopener';
   sumber.textContent = data.nama;
-  const jam = new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
-  status.replaceChildren('Kurs pasar dari ', sumber, `, diambil ${jam}.`);
+  const jam = new Date().toLocaleString(teks.lokal, { dateStyle: 'medium', timeStyle: 'short' });
+  status.replaceChildren(teks.awal, sumber, teks.akhir(jam, data.harian));
 } catch {
-  status.textContent = 'Kurs otomatis gagal diambil. Isi sendiri, atau muat ulang halaman.';
+  status.textContent = teks.gagal;
 }
 memuat = false;
 perbarui();

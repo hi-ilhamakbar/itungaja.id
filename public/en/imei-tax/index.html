@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://api.coinbase.com https://open.er-api.com; form-action 'self'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Indonesia IMEI Tax Calculator for Phones Bought Abroad</title>
+  <meta name="description" content="Work out Indonesia's IMEI tax on a phone from abroad: 10% import duty, 11% VAT and the US$500 allowance. With formula, examples and registration rules.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://itungaja.id/en/imei-tax/">
+  <link rel="alternate" hreflang="en" href="https://itungaja.id/pajak-imei/">
+  <link rel="alternate" hreflang="en" href="https://itungaja.id/en/imei-tax/">
+  <link rel="alternate" hreflang="x-default" href="https://itungaja.id/pajak-imei/">
+  <meta property="og:url" content="https://itungaja.id/en/imei-tax/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="itungaja">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta property="og:title" content="Indonesia IMEI Tax Calculator for Phones Bought Abroad">
+  <meta property="og:description" content="Work out Indonesia's IMEI tax on a phone from abroad: 10% import duty, 11% VAT and the US$500 allowance. With formula, examples and registration rules.">
+  <meta property="og:image" content="https://itungaja.id/og-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="itungaja: do the maths before you buy.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/imei.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Indonesia IMEI Tax Calculator",
+      "url": "https://itungaja.id/en/imei-tax/",
+      "description": "Work out Indonesia's IMEI tax on a phone from abroad: 10% import duty, 11% VAT and the US$500 allowance. With formula, examples and registration rules.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "en",
+      "dateModified": "2026-12-24",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "IDR"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://itungaja.id/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "IMEI tax",
+          "item": "https://itungaja.id/en/imei-tax/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="lompat" href="#isi">Skip to content</a>
+  <header class="kepala">
+    <a href="/en/"><img src="/logo.svg" width="157" height="36" alt="itungaja, home"></a>
+    <nav aria-label="Main menu">
+      <a href="/en/imei-tax/" aria-current="page">IMEI tax</a>
+      <a href="/en/#trik">Maths tricks</a>
+      <a href="/pajak-imei/" hreflang="id" lang="id" aria-label="ID, versi bahasa Indonesia">ID</a>
+    </nav>
+  </header>
+  <main id="isi">
+    <section class="lembar">
+      <h1 class="judul">Indonesia IMEI tax calculator</h1>
+      <p>Choose a currency and enter the price of the phone you bought abroad. The exchange rate fills in by itself, and you see the import duty and VAT for registering its IMEI.</p>
+      <div class="hitung">
+        <form id="kalkulator" autocomplete="off">
+          <div class="isian">
+            <label for="mata">Currency</label>
+            <select id="mata" name="mata">
+                <option value="AUD">AUD – Australian dollar</option>
+                <option value="CAD">CAD – Canadian dollar</option>
+                <option value="CNY">CNY – Chinese yuan</option>
+                <option value="EUR">EUR – Euro</option>
+                <option value="GBP">GBP – British pound</option>
+                <option value="HKD">HKD – Hong Kong dollar</option>
+                <option value="JPY">JPY – Japanese yen</option>
+                <option value="MYR">MYR – Malaysian ringgit</option>
+                <option value="SGD">SGD – Singapore dollar</option>
+                <option value="THB">THB – Thai baht</option>
+                <option value="USD" selected>USD – US dollar</option>
+            </select>
+          </div>
+          <div class="isian">
+            <label for="harga">Phone price</label>
+            <input type="text" inputmode="decimal" id="harga" name="harga" value="1,000" maxlength="13" aria-describedby="harga-bantu harga-galat">
+            <small id="harga-bantu">In the currency you chose. Bringing two phones? Add their prices together.</small>
+            <small class="galat" id="harga-galat" role="alert" hidden>Enter a price from 1 to 10,000,000, for example 1,299.</small>
+          </div>
+          <div class="isian">
+            <label for="kurs" id="kurs-label">USD to rupiah rate</label>
+            <input type="text" inputmode="decimal" id="kurs" name="kurs" maxlength="12" aria-describedby="kurs-status kurs-bantu kurs-galat">
+            <small id="kurs-status" role="status">Getting the latest rate…</small>
+            <small id="kurs-bantu">Indonesian customs uses its own weekly rate (kurs pajak), not the market rate. For a closer result, replace it with <a href="https://fiskal.kemenkeu.go.id/informasi-publik/kurs-pajak" rel="noopener">this week's official rate</a>.</small>
+            <small class="galat" id="kurs-galat" role="alert" hidden>Enter a rate from 10 to 100,000, for example 18,155.</small>
+          </div>
+          <div class="isian" id="isian-usd" hidden>
+            <label for="usd">USD to rupiah rate</label>
+            <input type="text" inputmode="decimal" id="usd" name="usd" maxlength="12" aria-describedby="usd-bantu usd-galat">
+            <small id="usd-bantu">Used to work out the US$500 allowance.</small>
+            <small class="galat" id="usd-galat" role="alert" hidden>Enter a rate from 10 to 100,000, for example 18,155.</small>
+          </div>
+          <fieldset class="isian">
+            <legend>Where will you register the IMEI?</legend>
+            <label class="pilihan"><input type="radio" name="tempat" value="bandara" checked> At the airport, before leaving the customs area</label>
+            <label class="pilihan"><input type="radio" name="tempat" value="kantor"> At a customs office, after leaving the airport</label>
+          </fieldset>
+          <noscript><p class="catatan">This calculator needs JavaScript. Without it, use the formula below.</p></noscript>
+        </form>
+        <div class="nota" id="hasil">
+        <table class="susun">
+          <caption>The sum, in rupiah</caption>
+          <tr><th scope="row">Phone price</th><td data-nilai="harga">–</td><td></td></tr>
+          <tr><th scope="row">US$500 tax-free allowance</th><td data-nilai="pembebasan">–</td><td>−</td></tr>
+          <tr class="garis"><th scope="row">Taxable value</th><td data-nilai="nilaiPabean">–</td><td></td></tr>
+          <tr class="mulai"><th scope="row">Import duty 10%</th><td data-nilai="beaMasuk">–</td><td></td></tr>
+          <tr><th scope="row">VAT 11%</th><td data-nilai="ppn">–</td><td>+</td></tr>
+          <tr class="garis total"><th scope="row">Pay to customs</th><td data-nilai="total" aria-live="polite">–</td><td></td></tr>
+        </table>
+          <p class="catatan">Duty and VAT are rounded up to the next thousand rupiah. A customs officer sets the final amount.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lembar putih dua">
+      <div class="baca">
+      <h2>The IMEI tax formula</h2>
+      <ol>
+        <li>Convert the phone price to rupiah: price × exchange rate.</li>
+        <li>Subtract US$500 × rate if you register at the airport. What is left is the customs value.</li>
+        <li>Import duty = 10% × customs value.</li>
+        <li>VAT (PPN) = 11% × (customs value + import duty). The official rate is 12% on 11/12 of the base, which works out at 11%.</li>
+        <li>Total = import duty + VAT.</li>
+      </ol>
+      <p>Registering the IMEI is free. Since regulation PMK 34/2025 took effect on 6 June 2025, Article 22 income tax (PPh) is no longer charged on passengers' personal goods.</p>
+      <h3>A quick way in your head</h3>
+      <p>Take the amount above US$500 and multiply by 22%. A US$1,000 phone is US$500 over, so the tax is roughly US$110.</p>
+      <h3>Which exchange rate is used?</h3>
+      <p>The calculator fills in the latest market rate. Customs bills use the exchange rate (kurs pajak) set each week by the Ministry of Finance, so the result can differ slightly.</p>
+      </div>
+
+      <div class="baca">
+      <h2>Example tax by phone price</h2>
+      <div class="contoh" tabindex="0" role="region" aria-label="Example IMEI tax table">
+        <table>
+          <caption>In rupiah, at Rp18,155 to the dollar</caption>
+          <thead><tr><th scope="col">Phone price</th><th scope="col">Registered at the airport</th><th scope="col">Registered at a customs office</th></tr></thead>
+          <tbody>
+            <tr data-usd="500"><th scope="row">US$500</th><td>0</td><td>2,007,000</td></tr>
+            <tr data-usd="800"><th scope="row">US$800</th><td>1,205,000</td><td>3,211,000</td></tr>
+            <tr data-usd="1000"><th scope="row">US$1,000</th><td>2,007,000</td><td>4,013,000</td></tr>
+            <tr data-usd="1500"><th scope="row">US$1,500</th><td>4,013,000</td><td>6,020,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The gap is large, so register before you leave the airport.</p>
+      </div>
+    </section>
+
+    <section class="lembar kuning">
+      <h2>Common questions</h2>
+      <div class="tanya">
+      <div><h3>Is a phone under US$500 taxed?</h3>
+      <p>No, as long as it is for personal use and you register the IMEI at the airport. If you register after leaving the airport, the full price is taxed.</p></div>
+      <div><h3>Is the US$500 per phone or per person?</h3>
+      <p>Per person for each arrival, and it is shared with other goods you bought. One person can register at most two devices.</p></div>
+      <div><h3>How long do I have to register?</h3>
+      <p>Up to 60 days after you arrive in Indonesia, at the nearest customs office.</p></div>
+      <div><h3>What if the phone is shipped to me?</h3>
+      <p>The post office or courier handles the IMEI registration, and the rates are different. This calculator is only for phones you carry yourself.</p></div>
+      <div><h3>Can I register a used foreign phone bought in Indonesia?</h3>
+      <p>Customs does not register used phones bought inside Indonesia. Check the IMEI status before you pay.</p></div>
+      <div><h3>Where do these rules come from?</h3>
+      <p>Regulation PMK 34/2025 on goods carried by passengers. This page was last updated on <time datetime="2026-12-24">24 December 2026</time>. For exact figures, call the customs helpline Bravo Bea Cukai on <a href="tel:1500225">1500225</a> or visit <a href="https://www.beacukai.go.id/" rel="noopener">beacukai.go.id</a>.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer class="kaki">
+    <p>itungaja.id. Results here are estimates, not an official bill.</p>
+    <p><a href="/en/imei-tax/">IMEI tax calculator</a></p>
+  </footer>
+</body>
+</html>

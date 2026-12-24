@@ -1,5 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://itungaja.id/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://itungaja.id/pajak-imei/</loc><lastmod>2026-12-24</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://itungaja.id/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="id" href="https://itungaja.id/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://itungaja.id/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://itungaja.id/"/>
+  </url>
+  <url>
+    <loc>https://itungaja.id/en/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="id" href="https://itungaja.id/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://itungaja.id/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://itungaja.id/"/>
+  </url>
+  <url>
+    <loc>https://itungaja.id/pajak-imei/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="id" href="https://itungaja.id/pajak-imei/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://itungaja.id/en/imei-tax/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://itungaja.id/pajak-imei/"/>
+  </url>
+  <url>
+    <loc>https://itungaja.id/en/imei-tax/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="id" href="https://itungaja.id/pajak-imei/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://itungaja.id/en/imei-tax/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://itungaja.id/pajak-imei/"/>
+  </url>
 </urlset>
