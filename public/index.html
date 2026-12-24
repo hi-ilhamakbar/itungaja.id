@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>itungaja: Rumus, Trik, dan Kalkulator Hitung Online</title>
-  <meta name="description" content="Kumpulan rumus, trik, dan kalkulator gratis untuk hitungan sehari-hari. Setiap hasil dijelaskan langkah demi langkah, tanpa perlu daftar akun.">
+  <title>itungaja: Rumus, Trik, dan Kalkulator Online</title>
+  <meta name="description" content="Kalkulator ilmiah, keuangan, kurs, grafik, pajak IMEI, dan lainnya. Gratis, tanpa akun, dan setiap hasil bisa dicek langkahnya.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://itungaja.id/">
   <link rel="alternate" hreflang="id" href="https://itungaja.id/">
@@ -16,12 +16,12 @@
   <meta property="og:site_name" content="itungaja">
   <meta property="og:locale" content="id_ID">
   <meta property="og:locale:alternate" content="en_GB">
-  <meta property="og:title" content="itungaja: Rumus, Trik, dan Kalkulator Hitung Online">
-  <meta property="og:description" content="Kumpulan rumus, trik, dan kalkulator gratis untuk hitungan sehari-hari. Setiap hasil dijelaskan langkah demi langkah, tanpa perlu daftar akun.">
+  <meta property="og:title" content="itungaja: Rumus, Trik, dan Kalkulator Online">
+  <meta property="og:description" content="Kalkulator ilmiah, keuangan, kurs, grafik, pajak IMEI, dan lainnya. Gratis, tanpa akun, dan setiap hasil bisa dicek langkahnya.">
   <meta property="og:image" content="https://itungaja.id/og/beranda.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="itungaja: itung aja dulu, baru beli.">
+  <meta property="og:image:alt" content="itungaja: Itung aja dulu, baru beli.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -60,12 +60,38 @@
   <p class="jam" role="timer">Waktu saat ini: <span class="jam-angka" id="jam-angka">--:--:--</span> <span id="jam-utc">(UTC)</span></p>
   <header class="kepala">
     <a href="/"><img src="/logo.svg" width="123" height="36" alt="itungaja, ke beranda"></a>
-    <nav aria-label="Menu utama">
-      <a href="/#tentang">Tentang</a>
+    <nav class="cepat" aria-label="Menu cepat">
+      <a href="/kalkulator-ilmiah/">Ilmiah</a>
+      <a href="/kalkulator-kurs/">Kurs</a>
       <a href="/pajak-imei/">Pajak IMEI</a>
-      <a href="/konversi-zona-waktu/">Zona waktu</a>
-      <a href="/#trik">Trik hitung</a>
+      <a href="/pindai-soal/">Pindai soal</a>
     </nav>
+    <details class="menu" id="menu">
+      <summary>Menu</summary>
+      <nav aria-label="Semua menu">
+        <div>
+          <p>Kalkulator</p>
+          <a href="/kalkulator-saku/">Saku</a>
+          <a href="/kalkulator-ilmiah/">Ilmiah</a>
+          <a href="/kalkulator-grafik/">Grafik</a>
+          <a href="/kalkulator-program/">Program</a>
+          <a href="/kalkulator-cetak/">Cetak struk</a>
+        </div>
+        <div>
+          <p>Uang</p>
+          <a href="/kalkulator-kurs/">Kurs</a>
+          <a href="/kalkulator-keuangan/">Keuangan</a>
+          <a href="/pajak-imei/">Pajak IMEI</a>
+        </div>
+        <div>
+          <p>Alat lain</p>
+          <a href="/pindai-soal/">Pindai soal</a>
+          <a href="/konversi-zona-waktu/">Zona waktu</a>
+          <a href="/#trik">Trik hitung</a>
+          <a href="/#tentang">Tentang</a>
+        </div>
+      </nav>
+    </details>
     <a class="bahasa" href="/en/" hreflang="en" lang="en" aria-label="EN, English version"><img src="/flag-en.svg" width="24" height="16" alt="">EN</a>
   </header>
   <main id="isi">
@@ -73,7 +99,7 @@
       <div>
         <h1>Itung aja dulu, baru beli.</h1>
         <p>Rumus, trik, dan kalkulator untuk hitungan sehari-hari, lengkap dengan langkahnya. Jadi kamu tahu angkanya datang dari mana.</p>
-        <a class="tombol" href="#rumus">Lihat daftar rumus</a>
+        <a class="tombol" href="#rumus">Pilih kalkulator</a>
       </div>
       <div class="nota">
         <table class="susun">
@@ -94,26 +120,38 @@
       <div><h3>Apa itu itungaja?</h3>
       <p>Kumpulan rumus, trik, dan kalkulator untuk hitungan sehari-hari. Setiap hasil disertai langkahnya, supaya kamu bisa mengeceknya sendiri.</p></div>
       <div><h3>Bagaimana cara pakainya?</h3>
-      <p>Pilih rumus dari daftar di bawah, lalu isi angkamu. Hasilnya langsung muncul tanpa perlu menekan tombol apa pun.</p></div>
+      <p>Pilih kalkulator dari daftar di bawah atau dari menu di atas, lalu isi angkamu. Di sebagian besar halaman, hasilnya langsung muncul.</p></div>
       <div><h3>Perlu daftar atau bayar?</h3>
       <p>Tidak. Semua rumus dan kalkulator di sini gratis dan bisa dipakai tanpa akun.</p></div>
       <div><h3>Angka yang saya isi disimpan?</h3>
-      <p>Tidak. Semua hitungan berjalan di browser kamu, dan angka yang kamu isi tidak dikirim ke mana pun.</p></div>
+      <p>Tidak dikirim ke mana pun. Semua hitungan berjalan di browser kamu. Struk dan program yang kamu simpan hanya ada di browser itu.</p></div>
       </div>
     </section>
 
     <section class="lembar putih rumus" id="rumus">
       <h2>Mau hitung apa?</h2>
       <div>
-        <a class="rumus-link" href="/pajak-imei/">
-          <h3>Pajak IMEI HP luar negeri</h3>
-          <p>Bea masuk dan PPN yang harus dibayar supaya HP dari luar negeri dapat sinyal di Indonesia.</p>
-        </a>
-        <a class="rumus-link" href="/konversi-zona-waktu/">
-          <h3>Konversi zona waktu</h3>
-          <p>Bandingkan jam di beberapa kota atau bandara sekaligus, sampai 10 lokasi di seluruh dunia.</p>
-        </a>
-        <p>Rumus berikutnya akan muncul di sini.</p>
+        <!-- daftar -->
+        <h3 class="grup">Kalkulator</h3>
+        <ul class="daftar-alat">
+          <li><a href="/kalkulator-saku/"><strong>Kalkulator saku</strong>Tombol besar untuk belanja dan hitungan cepat.</a></li>
+          <li><a href="/kalkulator-ilmiah/"><strong>Kalkulator ilmiah</strong>Sin, cos, tan, log, ln, pangkat, permutasi, dan kombinasi.</a></li>
+          <li><a href="/kalkulator-grafik/"><strong>Kalkulator grafik fungsi</strong>Gambar fungsi, cari akar, puncak, turunan, dan integral.</a></li>
+          <li><a href="/kalkulator-program/"><strong>Kalkulator yang bisa diprogram</strong>Simpan rumus atau skrip, jalankan lagi dengan angka baru.</a></li>
+          <li><a href="/kalkulator-cetak/"><strong>Kalkulator cetak struk</strong>Catat tiap hitungan, lalu cetak ke kertas struk.</a></li>
+        </ul>
+        <h3 class="grup">Uang</h3>
+        <ul class="daftar-alat">
+          <li><a href="/kalkulator-kurs/"><strong>Kalkulator kurs dunia</strong>Lebih dari 150 mata uang dengan kurs pasar terbaru.</a></li>
+          <li><a href="/kalkulator-keuangan/"><strong>Kalkulator keuangan</strong>Cicilan, bunga, investasi, arus kas, dan proyeksi usaha.</a></li>
+          <li><a href="/pajak-imei/"><strong>Hitung pajak IMEI</strong>Bea masuk dan PPN untuk HP dari luar negeri.</a></li>
+        </ul>
+        <h3 class="grup">Alat lain</h3>
+        <ul class="daftar-alat">
+          <li><a href="/pindai-soal/"><strong>Foto soal, lihat langkahnya</strong>Foto soal hitungan, lihat jawaban dan langkahnya.</a></li>
+          <li><a href="/konversi-zona-waktu/"><strong>Konversi zona waktu</strong>Bandingkan jam sampai 10 kota atau bandara.</a></li>
+        </ul>
+        <!-- /daftar -->
       </div>
     </section>
 

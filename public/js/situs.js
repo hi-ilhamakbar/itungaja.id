@@ -24,3 +24,11 @@ function detak() {
 
 angka.replaceChildren();
 detak();
+
+const menu = document.querySelector('#menu');
+document.addEventListener('click', (e) => { if (!menu.contains(e.target) || e.target.closest('#menu a')) menu.open = false; });
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || !menu.open) return;
+  menu.open = false;
+  menu.querySelector('summary').focus();
+});

@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Financial Calculator: Loans, Interest, Investing, NPV</title>
+  <meta name="description" content="Work out loan instalments, compound interest, regular investing, NPV, IRR, break-even and a business profit projection.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://itungaja.id/en/financial-calculator/">
+  <link rel="alternate" hreflang="id" href="https://itungaja.id/kalkulator-keuangan/">
+  <link rel="alternate" hreflang="en" href="https://itungaja.id/en/financial-calculator/">
+  <link rel="alternate" hreflang="x-default" href="https://itungaja.id/kalkulator-keuangan/">
+  <meta property="og:url" content="https://itungaja.id/en/financial-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="itungaja">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta property="og:title" content="Financial Calculator: Loans, Interest, Investing, NPV">
+  <meta property="og:description" content="Work out loan instalments, compound interest, regular investing, NPV, IRR, break-even and a business profit projection.">
+  <meta property="og:image" content="https://itungaja.id/og/en-financial-calculator.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="itungaja: Financial calculator.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/situs.js"></script>
+  <script type="module" src="/js/keuangan-ui.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Financial calculator",
+      "url": "https://itungaja.id/en/financial-calculator/",
+      "description": "Work out loan instalments, compound interest, regular investing, NPV, IRR, break-even and a business profit projection.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "en",
+      "dateModified": "2026-12-24",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "IDR"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://itungaja.id/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Financial",
+          "item": "https://itungaja.id/en/financial-calculator/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="lompat" href="#isi">Skip to content</a>
+  <p class="jam" role="timer">Current time: <span class="jam-angka" id="jam-angka">--:--:--</span> <span id="jam-utc">(UTC)</span></p>
+  <header class="kepala">
+    <a href="/en/"><img src="/logo.svg" width="123" height="36" alt="itungaja, home"></a>
+    <nav class="cepat" aria-label="Quick menu">
+      <a href="/en/scientific-calculator/">Scientific</a>
+      <a href="/en/currency-converter/">Currency</a>
+      <a href="/en/imei-tax/">IMEI tax</a>
+      <a href="/en/maths-problem-scanner/">Scan a problem</a>
+    </nav>
+    <details class="menu" id="menu">
+      <summary>Menu</summary>
+      <nav aria-label="All tools">
+        <div>
+          <p>Calculators</p>
+          <a href="/en/pocket-calculator/">Pocket</a>
+          <a href="/en/scientific-calculator/">Scientific</a>
+          <a href="/en/graphing-calculator/">Graphing</a>
+          <a href="/en/programmable-calculator/">Programmable</a>
+          <a href="/en/printing-calculator/">Printing</a>
+        </div>
+        <div>
+          <p>Money</p>
+          <a href="/en/currency-converter/">Currency</a>
+          <a href="/en/financial-calculator/" aria-current="page">Financial</a>
+          <a href="/en/imei-tax/">IMEI tax</a>
+        </div>
+        <div>
+          <p>Other tools</p>
+          <a href="/en/maths-problem-scanner/">Scan a problem</a>
+          <a href="/en/time-zone-converter/">Time zones</a>
+          <a href="/en/#trik">Maths tricks</a>
+          <a href="/en/#about">About</a>
+        </div>
+      </nav>
+    </details>
+    <a class="bahasa" href="/kalkulator-keuangan/" hreflang="id" lang="id" aria-label="ID, versi bahasa Indonesia"><img src="/flag-id.svg" width="24" height="16" alt="">ID</a>
+  </header>
+  <main id="isi">
+    <section class="lembar">
+      <h1 class="judul">Financial calculator</h1>
+      <p>Pick a calculation and change the numbers. Every amount uses the same currency, such as rupiah.</p>
+      <details class="uang" name="keuangan" id="cicilan" open>
+        <summary><h2>Loan instalments</h2></summary>
+        <p>For a mortgage, vehicle or business loan, with a month-by-month schedule.</p>
+        <div class="hitung">
+          <form data-hitung="cicilan" autocomplete="off">
+            <div class="isian"><label for="c-pokok">Loan amount</label><input type="text" inputmode="decimal" id="c-pokok" name="pokok" value="200,000,000" maxlength="400" data-min="1" data-maks="1000000000000000"><small class="galat" role="alert" hidden></small></div>
+            <div class="isian"><label for="c-bunga">Yearly interest (%)</label><input type="text" inputmode="decimal" id="c-bunga" name="bunga" value="9" maxlength="400" data-min="0" data-maks="1000"><small class="galat" role="alert" hidden></small></div>
+            <div class="isian"><label for="c-bulan">Term (months)</label><input type="text" inputmode="decimal" id="c-bulan" name="bulan" value="60" maxlength="400" data-min="1" data-maks="600" data-bulat><small class="galat" role="alert" hidden></small></div>
+            <div class="isian"><label for="c-metode">Interest method</label><select id="c-metode" name="metode"><option value="anuitas">Annuity: fixed payment</option><option value="menurun">Reducing: falling payment</option><option value="flat">Flat: interest on the first amount</option></select></div>
+          </form>
+          <div class="nota">
+            <table class="susun">
+              <tr><th scope="row">Loan</th><td data-nilai="pokok">–</td><td></td></tr>
+              <tr><th scope="row">Total interest</th><td data-nilai="totalBunga">–</td><td>+</td></tr>
+              <tr class="garis"><th scope="row">Total paid</th><td data-nilai="total">–</td><td></td></tr>
+              <tr class="mulai"><th scope="row">Last payment</th><td data-nilai="terakhir">–</td><td></td></tr>
+              <tr class="garis total"><th scope="row">First payment</th><td data-nilai="pertama" aria-live="polite">–</td><td></td></tr>
+            </table>
+            <p class="catatan">Admin fees, provisions and insurance are not included.</p>
+            <div class="contoh gulir" tabindex="0" role="region" aria-label="Breakdown: Loan instalments">
+              <table>
+                <thead><tr><th scope="col">Month</th><th scope="col">Payment</th><th scope="col">Principal</th><th scope="col">Interest</th><th scope="col">Balance</th></tr></thead>
+                <tbody data-baris></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </details>
+      <details class="uang" name="keuangan" id="bunga">
+        <summary><h2>Simple and compound interest</h2></summary>
+        <p>See how a sum grows if you leave it alone.</p>
+        <div class="hitung">
+          <form data-hitung="bunga" autocomplete="off">
+            <div class="isian"><label for="b-pokok">Starting amount</label><input type="text" inputmode="decimal" id="b-pokok" name="pokok" value="10,000,000" maxlength="400" data-min="0" data-maks="1000000000000000"><small class="galat" role="alert" hidden></small></div>
+            <div class="isian"><label for="b-bunga">Yearly interest (%)</label><input type="text" inputmode="decimal" id="b-bunga" name="bunga" value="6" maxlength="400" data-min="0" data-maks="1000"><small class="galat" role="alert" hidden></small></div>
+            <div class="isian"><label for="b-tahun">Years</label><input type="text" inputmode="decimal" id="b-tahun" name="tahun" value="5" maxlength="400" data-min="0" data-maks="100"><small class="galat" role="alert" hidden></small></div>
+            <div class="isian"><label for="b-jenis">Type of interest</label><select id="b-jenis" name="jenis"><option value="12">Compounded monthly</option><option value="4">Compounded quarterly</option><option value="1">Compounded yearly</option><option value="365">Compounded daily</option><option value="tunggal">Simple interest</option></select></div>
+          </form>
+          <div class="nota">
+            <table class="susun">
+              <tr><th scope="row">Starting amount</th><td data-nilai="pokok">–</td><td></td></tr>
+              <tr><th scope="row">Interest</th><td data-nilai="bunga">–</td><td>+</td></tr>
+              <tr class="garis total"><th scope="row">Final amount</th><td data-nilai="akhir" aria-live="polite">–</td><td></td></tr>
+              <tr><th scope="row">Effective yearly rate</th><td data-nilai="efektif">–</td><td></td></tr>
+            </table>
+            <p class="catatan">Before tax on interest.</p>
+          </div>
+        </div>
+      </details>
+      <details class="uang" name="keuangan" id="investasi">
+        <summary><h2>Regular investing</h2></summary>
+        <p>For savings, funds or a pension with a deposit at the end of each month.</p>
+        <div class="hitung">
+          <form data-hitung="investasi" autocomplete="off">
+            <div class="isian"><label for="i-awal">Starting amount</label><input type="text" inputmode="decimal" id="i-awal" name="awal" value="5,000,000" maxlength="400" data-min="0" data-maks="1000000000000000"><small class="galat" role="alert" hidden></small></div>
+            <div class="isian"><label for="i-setoran">Monthly deposit</label><input type="text" inputmode="decimal" id="i-setoran" name="setoran" value="1,000,000" maxlength="400" data-min="0" data-maks="1000000000000000"><small class="galat" role="alert" hidden></small></div>
+            <div class="isian"><label for="i-bunga">Expected yearly return (%)</label><input type="text" inputmode="decimal" id="i-bunga" name="bunga" value="8" maxlength="400" data-min="-99" data-maks="1000"><small class="galat" role="alert" hidden></small></div>
+            <div class="isian"><label for="i-tahun">Years</label><input type="text" inputmode="decimal" id="i-tahun" name="tahun" value="10" maxlength="400" data-min="1" data-maks="60" data-bulat><small class="galat" role="alert" hidden></small></div>
+          </form>
+          <div class="nota">
+            <table class="susun">
+              <tr><th scope="row">Total paid in</th><td data-nilai="setor">–</td><td></td></tr>
+              <tr><th scope="row">Return</th><td data-nilai="hasil">–</td><td>+</td></tr>
+              <tr class="garis total"><th scope="row">Final value</th><td data-nilai="saldo" aria-live="polite">–</td><td></td></tr>
+            </table>
+            <p class="catatan">Returns are not guaranteed and can be negative.</p>
+            <div class="contoh gulir" tabindex="0" role="region" aria-label="Breakdown: Regular investing">
+              <table>
+                <thead><tr><th scope="col">Year</th><th scope="col">Paid in</th><th scope="col">Return</th><th scope="col">Value</th></tr></thead>
+                <tbody data-baris></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </details>
+      <details class="uang" name="keuangan" id="arus">
+        <summary><h2>Cash flow: NPV and IRR</h2></summary>
+        <p>Check whether a business or project is worth funding.</p>
+        <div class="hitung">
+          <form data-hitung="arus" autocomplete="off">
+            <div class="isian"><label for="a-modal">Money invested at the start</label><input type="text" inputmode="decimal" id="a-modal" name="modal" value="100,000,000" maxlength="400" data-min="1" data-maks="1000000000000000"><small class="galat" role="alert" hidden></small></div>
+            <div class="isian"><label for="a-masuk">Net cash in each year</label><input type="text" inputmode="text" id="a-masuk" name="masuk" value="30,000,000; 40,000,000; 50,000,000; 50,000,000" maxlength="400" data-min="-1000000000000000" data-maks="1000000000000000" data-daftar><small>Separate the years with a semicolon (;). Use a minus sign for a loss.</small><small class="galat" role="alert" hidden></small></div>
+            <div class="isian"><label for="a-bunga">Yearly discount rate (%)</label><input type="text" inputmode="decimal" id="a-bunga" name="bunga" value="10" maxlength="400" data-min="-99" data-maks="1000"><small class="galat" role="alert" hidden></small></div>
+          </form>
+          <div class="nota">
+            <table class="susun">
+              <tr><th scope="row">Present value of cash in</th><td data-nilai="kini">–</td><td></td></tr>
+              <tr><th scope="row">Investment</th><td data-nilai="modal">–</td><td>−</td></tr>
+              <tr class="garis total"><th scope="row">NPV</th><td data-nilai="npv" aria-live="polite">–</td><td></td></tr>
+              <tr><th scope="row">IRR</th><td data-nilai="irr">–</td><td></td></tr>
+              <tr><th scope="row">Payback</th><td data-nilai="balik">–</td><td></td></tr>
+            </table>
+            <p class="catatan">An NPV above 0 means it earns more than the discount rate.</p>
+            <div class="contoh gulir" tabindex="0" role="region" aria-label="Breakdown: Cash flow: NPV and IRR">
+              <table>
+                <thead><tr><th scope="col">Year</th><th scope="col">Cash flow</th><th scope="col">Present value</th><th scope="col">Running total</th></tr></thead>
+                <tbody data-baris></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </details>
+      <details class="uang" name="keuangan" id="model">
+        <summary><h2>Business financial model</h2></summary>
+        <p>A profit projection over several years, with the break-even point.</p>
+        <div class="hitung">
+          <form data-hitung="model" autocomplete="off">
+            <div class="isian"><label for="m-pendapatan">First-year revenue</label><input type="text" inputmode="decimal" id="m-pendapatan" name="pendapatan" value="500,000,000" maxlength="400" data-min="1" data-maks="1000000000000000"><small class="galat" role="alert" hidden></small></div>
+            <div class="isian"><label for="m-tumbuh">Yearly revenue growth (%)</label><input type="text" inputmode="decimal" id="m-tumbuh" name="tumbuh" value="10" maxlength="400" data-min="-99" data-maks="1000"><small class="galat" role="alert" hidden></small></div>
+            <div class="isian"><label for="m-variabel">Variable costs (% of revenue)</label><input type="text" inputmode="decimal" id="m-variabel" name="variabel" value="60" maxlength="400" data-min="0" data-maks="1000"><small class="galat" role="alert" hidden></small></div>
+            <div class="isian"><label for="m-tetap">Fixed costs per year</label><input type="text" inputmode="decimal" id="m-tetap" name="tetap" value="120,000,000" maxlength="400" data-min="0" data-maks="1000000000000000"><small class="galat" role="alert" hidden></small></div>
+            <div class="isian"><label for="m-naikTetap">Yearly rise in fixed costs (%)</label><input type="text" inputmode="decimal" id="m-naikTetap" name="naikTetap" value="5" maxlength="400" data-min="-99" data-maks="1000"><small class="galat" role="alert" hidden></small></div>
+            <div class="isian"><label for="m-pajak">Tax on profit (%)</label><input type="text" inputmode="decimal" id="m-pajak" name="pajak" value="22" maxlength="400" data-min="0" data-maks="100"><small class="galat" role="alert" hidden></small></div>
+            <div class="isian"><label for="m-tahun">Number of years</label><input type="text" inputmode="decimal" id="m-tahun" name="tahun" value="5" maxlength="400" data-min="1" data-maks="30" data-bulat><small class="galat" role="alert" hidden></small></div>
+          </form>
+          <div class="nota">
+            <table class="susun">
+              <tr><th scope="row">First-year break-even</th><td data-nilai="impas">–</td><td></td></tr>
+              <tr><th scope="row">Final-year profit margin</th><td data-nilai="marjin">–</td><td></td></tr>
+              <tr class="garis total"><th scope="row">Total net profit</th><td data-nilai="total" aria-live="polite">–</td><td></td></tr>
+            </table>
+            <p class="catatan">Losses are not carried forward against later tax.</p>
+            <div class="contoh gulir" tabindex="0" role="region" aria-label="Breakdown: Business financial model">
+              <table>
+                <thead><tr><th scope="col">Year</th><th scope="col">Revenue</th><th scope="col">Costs</th><th scope="col">Net profit</th><th scope="col">Running total</th></tr></thead>
+                <tbody data-baris></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </details>
+    </section>
+    <section class="lembar kuning">
+      <h2>Common questions</h2>
+      <div class="tanya">
+        <div><h3>Why does flat interest look cheap?</h3>
+        <p>Flat interest is always charged on the first amount, even as your debt falls. A flat 6% a year is roughly 11% on a reducing balance. Compare the total interest instead.</p></div>
+        <div><h3>What is IRR?</h3>
+        <p>IRR is the yearly return at which NPV is exactly zero. If it is higher than your borrowing cost, the project still leaves a profit.</p></div>
+        <div><h3>What is the break-even point?</h3>
+        <p>The lowest revenue that avoids a loss: fixed costs ÷ (1 − variable cost share).</p></div>
+        <div><h3>Is this financial advice?</h3>
+        <p>No. Results are estimates from the numbers you enter. Your lender’s agreement sets the actual bill.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer class="kaki">
+    <p>© <span id="tahun">2026</span> itungaja.id. Results here are estimates, not an official bill.</p>
+  </footer>
+</body>
+</html>

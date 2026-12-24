@@ -16,16 +16,45 @@ export function keRupiah(rates, kode) {
   }));
 }
 
+async function ambilSumber({ url, rates }) {
+  const res = await fetch(url, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(6000) });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return rates(await res.json());
+}
+
 export async function ambilKurs(kode) {
   let galat;
-  for (const { nama, situs, harian, url, rates } of SUMBER) {
+  for (const sumber of SUMBER) {
     try {
-      const res = await fetch(url, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(6000) });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return { nama, situs, harian, kurs: keRupiah(rates(await res.json()), kode) };
+      const { nama, situs, harian } = sumber;
+      return { nama, situs, harian, kurs: keRupiah(await ambilSumber(sumber), kode) };
     } catch (e) {
       galat = e;
     }
   }
   throw galat;
+}
+
+// Replaced currencies that the sources still quote.
+const USANG = new Set(['BGN', 'HRK', 'SLL', 'ZWL']);
+
+/**
+ * Merges live and daily "units per USD" into Map(code => { nilai, langsung }).
+ * A live rate more than 5% off the daily one is not trusted: some thinly traded currencies are quoted wrongly.
+ */
+export function gabungKurs(langsung, harian, dikenal) {
+  const hasil = new Map();
+  for (const kode of Object.keys(harian ?? langsung).filter((k) => !USANG.has(k) && (harian || dikenal(k))).sort()) {
+    const [l, h] = [Number(langsung?.[kode]), Number(harian?.[kode])];
+    const pakai = l > 0 && (!harian || Math.abs(l / h - 1) <= 0.05);
+    const nilai = pakai ? l : h;
+    if (nilai > 0 && Number.isFinite(nilai)) hasil.set(kode, { nilai, langsung: pakai });
+  }
+  return hasil;
+}
+
+export async function ambilKursDunia(dikenal) {
+  const [langsung, harian] = (await Promise.allSettled(SUMBER.map(ambilSumber))).map((r) => r.value);
+  if (!langsung && !harian) throw new Error('No rates');
+  return gabungKurs(langsung, harian, dikenal);
 }

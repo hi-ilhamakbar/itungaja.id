@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalkulator Ilmiah Online: Sin, Cos, Log, Permutasi</title>
+  <meta name="description" content="Kalkulator scientific lengkap: sin cos tan, log, ln, pangkat, akar, faktorial, permutasi, kombinasi, pi, e, phi, serta mode DEG, RAD, dan GRAD.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://itungaja.id/kalkulator-ilmiah/">
+  <link rel="alternate" hreflang="id" href="https://itungaja.id/kalkulator-ilmiah/">
+  <link rel="alternate" hreflang="en" href="https://itungaja.id/en/scientific-calculator/">
+  <link rel="alternate" hreflang="x-default" href="https://itungaja.id/kalkulator-ilmiah/">
+  <meta property="og:url" content="https://itungaja.id/kalkulator-ilmiah/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="itungaja">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:title" content="Kalkulator Ilmiah Online: Sin, Cos, Log, Permutasi">
+  <meta property="og:description" content="Kalkulator scientific lengkap: sin cos tan, log, ln, pangkat, akar, faktorial, permutasi, kombinasi, pi, e, phi, serta mode DEG, RAD, dan GRAD.">
+  <meta property="og:image" content="https://itungaja.id/og/kalkulator-ilmiah.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="itungaja: Kalkulator ilmiah.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/situs.js"></script>
+  <script type="module" src="/js/kalkulator.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Kalkulator ilmiah",
+      "url": "https://itungaja.id/kalkulator-ilmiah/",
+      "description": "Kalkulator scientific lengkap: sin cos tan, log, ln, pangkat, akar, faktorial, permutasi, kombinasi, pi, e, phi, serta mode DEG, RAD, dan GRAD.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "id",
+      "dateModified": "2026-12-24",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "IDR"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Beranda",
+          "item": "https://itungaja.id/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ilmiah",
+          "item": "https://itungaja.id/kalkulator-ilmiah/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="lompat" href="#isi">Langsung ke isi</a>
+  <p class="jam" role="timer">Waktu saat ini: <span class="jam-angka" id="jam-angka">--:--:--</span> <span id="jam-utc">(UTC)</span></p>
+  <header class="kepala">
+    <a href="/"><img src="/logo.svg" width="123" height="36" alt="itungaja, ke beranda"></a>
+    <nav class="cepat" aria-label="Menu cepat">
+      <a href="/kalkulator-ilmiah/" aria-current="page">Ilmiah</a>
+      <a href="/kalkulator-kurs/">Kurs</a>
+      <a href="/pajak-imei/">Pajak IMEI</a>
+      <a href="/pindai-soal/">Pindai soal</a>
+    </nav>
+    <details class="menu" id="menu">
+      <summary>Menu</summary>
+      <nav aria-label="Semua menu">
+        <div>
+          <p>Kalkulator</p>
+          <a href="/kalkulator-saku/">Saku</a>
+          <a href="/kalkulator-ilmiah/" aria-current="page">Ilmiah</a>
+          <a href="/kalkulator-grafik/">Grafik</a>
+          <a href="/kalkulator-program/">Program</a>
+          <a href="/kalkulator-cetak/">Cetak struk</a>
+        </div>
+        <div>
+          <p>Uang</p>
+          <a href="/kalkulator-kurs/">Kurs</a>
+          <a href="/kalkulator-keuangan/">Keuangan</a>
+          <a href="/pajak-imei/">Pajak IMEI</a>
+        </div>
+        <div>
+          <p>Alat lain</p>
+          <a href="/pindai-soal/">Pindai soal</a>
+          <a href="/konversi-zona-waktu/">Zona waktu</a>
+          <a href="/#trik">Trik hitung</a>
+          <a href="/#tentang">Tentang</a>
+        </div>
+      </nav>
+    </details>
+    <a class="bahasa" href="/en/scientific-calculator/" hreflang="en" lang="en" aria-label="EN, English version"><img src="/flag-en.svg" width="24" height="16" alt="">EN</a>
+  </header>
+  <main id="isi">
+    <section class="lembar">
+      <h1 class="judul">Kalkulator ilmiah</h1>
+      <p>Aritmatika, trigonometri, logaritma, pangkat, permutasi, dan kombinasi. Hasilnya muncul sambil kamu mengetik.</p>
+      <div class="hitung">
+        <div class="kalku ilmiah">
+          <div class="layar"><input type="text" id="layar" inputmode="none" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="500" aria-label="Hitungan"><output id="hasil" for="layar" aria-live="polite">0</output></div>
+          <div class="baris-mode">
+            <fieldset class="pilih-baris"><legend class="sembunyi">Satuan sudut</legend>
+              <label class="pilihan"><input type="radio" name="sudut" value="deg" checked> DEG</label>
+              <label class="pilihan"><input type="radio" name="sudut" value="rad"> RAD</label>
+              <label class="pilihan"><input type="radio" name="sudut" value="grad"> GRAD</label>
+            </fieldset>
+            <span id="memori">Memori kosong</span>
+          </div>
+          <div class="kunci fungsi">
+            <button type="button" data-k="sin(">sin</button>
+            <button type="button" data-k="cos(">cos</button>
+            <button type="button" data-k="tan(">tan</button>
+            <button type="button" data-k="asin(">asin</button>
+            <button type="button" data-k="acos(">acos</button>
+            <button type="button" data-k="atan(">atan</button>
+            <button type="button" data-k="sinh(">sinh</button>
+            <button type="button" data-k="cosh(">cosh</button>
+            <button type="button" data-k="tanh(">tanh</button>
+            <button type="button" data-k="asinh(">asinh</button>
+            <button type="button" data-k="acosh(">acosh</button>
+            <button type="button" data-k="atanh(">atanh</button>
+            <button type="button" data-k="log(">log</button>
+            <button type="button" data-k="ln(">ln</button>
+            <button type="button" data-k="log(;2)" aria-label="log basis 2">log₂</button>
+            <button type="button" data-k="e^(" aria-label="e pangkat">eˣ</button>
+            <button type="button" data-k="10^(" aria-label="10 pangkat">10ˣ</button>
+            <button type="button" data-k="E" aria-label="kali 10 pangkat">EXP</button>
+            <button type="button" data-k="^2" aria-label="kuadrat">x²</button>
+            <button type="button" data-k="^" aria-label="pangkat">xʸ</button>
+            <button type="button" data-k="^(−1)" aria-label="kebalikan">1/x</button>
+            <button type="button" data-k="√(" aria-label="akar">√</button>
+            <button type="button" data-k="cbrt(" aria-label="akar pangkat tiga">∛</button>
+            <button type="button" data-k="root(" aria-label="akar pangkat n: angka ; n">ⁿ√x</button>
+            <button type="button" data-k="π" aria-label="pi">π</button>
+            <button type="button" data-k="e">e</button>
+            <button type="button" data-k="phi" aria-label="phi">φ</button>
+            <button type="button" data-k="!" aria-label="faktorial">n!</button>
+            <button type="button" data-k="P" aria-label="permutasi">nPr</button>
+            <button type="button" data-k="C" aria-label="kombinasi">nCr</button>
+            <button type="button" data-k="abs(" aria-label="nilai mutlak">|x|</button>
+            <button type="button" data-k=" mod ">mod</button>
+            <button type="button" data-k="gcd(">FPB</button>
+            <button type="button" data-k="lcm(">KPK</button>
+            <button type="button" data-k="round(">round</button>
+            <button type="button" data-k="rnd" aria-label="angka acak">Rnd</button>
+            <button type="button" data-k="deg(" aria-label="radian ke derajat">→deg</button>
+            <button type="button" data-k="rad(" aria-label="derajat ke radian">→rad</button>
+            <button type="button" data-a="mc" aria-label="Hapus memori">MC</button>
+            <button type="button" data-a="mr" aria-label="Ambil memori">MR</button>
+            <button type="button" data-a="mtambah" aria-label="Tambah ke memori">M+</button>
+            <button type="button" data-a="mkurang" aria-label="Kurangi dari memori">M−</button>
+          </div>
+          <div class="kunci angka">
+            <button type="button" data-k="(">(</button>
+            <button type="button" data-k=")">)</button>
+            <button type="button" data-k=";" aria-label="titik koma, pemisah angka">;</button>
+            <button type="button" data-a="hapus" class="op" aria-label="Hapus satu">⌫</button>
+            <button type="button" data-a="bersih" class="op" aria-label="Bersihkan">C</button>
+            <button type="button" data-k="7">7</button>
+            <button type="button" data-k="8">8</button>
+            <button type="button" data-k="9">9</button>
+            <button type="button" data-k="÷" class="op" aria-label="bagi">÷</button>
+            <button type="button" data-k="%" class="op" aria-label="persen">%</button>
+            <button type="button" data-k="4">4</button>
+            <button type="button" data-k="5">5</button>
+            <button type="button" data-k="6">6</button>
+            <button type="button" data-k="×" class="op" aria-label="kali">×</button>
+            <button type="button" data-k="−" class="op" aria-label="kurang">−</button>
+            <button type="button" data-k="1">1</button>
+            <button type="button" data-k="2">2</button>
+            <button type="button" data-k="3">3</button>
+            <button type="button" data-k="+" class="op" aria-label="tambah">+</button>
+            <button type="button" data-k="ans" aria-label="hasil terakhir">Ans</button>
+            <button type="button" data-k="0">0</button>
+            <button type="button" data-k="000">000</button>
+            <button type="button" data-k="," aria-label="koma desimal">,</button>
+            <button type="button" data-a="sama" class="sama" aria-label="Sama dengan">=</button>
+          </div>
+        </div>
+        <div class="panel-riwayat" hidden><h2 class="kecil">Riwayat</h2><ol id="riwayat"></ol></div>
+      </div>
+    </section>
+    <section class="lembar putih">
+      <div class="baca"><h2>Arti tombolnya</h2></div>
+      <div class="contoh" tabindex="0" role="region" aria-label="Tabel fungsi">
+        <table>
+          <thead><tr><th scope="col">Fungsi</th><th scope="col">Contoh</th><th scope="col">Hasil</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Sinus, kosinus, tangen (DEG)</th><td>sin(30)</td><td>0,5</td></tr>
+            <tr><th scope="row">Kebalikan sinus</th><td>asin(1)</td><td>90</td></tr>
+            <tr><th scope="row">Logaritma basis 10</th><td>log(1000)</td><td>3</td></tr>
+            <tr><th scope="row">Logaritma basis lain</th><td>log(8;2)</td><td>3</td></tr>
+            <tr><th scope="row">Logaritma natural</th><td>ln(e)</td><td>1</td></tr>
+            <tr><th scope="row">Akar pangkat n</th><td>root(27;3)</td><td>3</td></tr>
+            <tr><th scope="row">Faktorial</th><td>5!</td><td>120</td></tr>
+            <tr><th scope="row">Permutasi: susunan, urutan penting</th><td>5P2</td><td>20</td></tr>
+            <tr><th scope="row">Kombinasi: pilihan, urutan tidak penting</th><td>5C2</td><td>10</td></tr>
+            <tr><th scope="row">Phi, rasio emas</th><td>phi</td><td>1,618033989</td></tr>
+            <tr><th scope="row">Eksponen: 2 × 10³</th><td>2E3</td><td>2.000</td></tr>
+            <tr><th scope="row">FPB dan KPK</th><td>gcd(12;18)</td><td>6</td></tr>
+            <tr><th scope="row">Radian ke derajat</th><td>deg(π)</td><td>180</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="lembar kuning">
+      <h2>Yang sering ditanyakan</h2>
+      <div class="tanya">
+        <div><h3>Kenapa hasil sin saya berbeda?</h3>
+        <p>Cek satuan sudutnya. sin(30) bernilai 0,5 dalam derajat (DEG), tapi −0,988 dalam radian (RAD).</p></div>
+        <div><h3>Apa beda permutasi dan kombinasi?</h3>
+        <p>Memilih ketua dan wakil dari 5 orang memakai permutasi, karena urutannya penting: 5P2 = 20. Memilih 2 wakil lomba memakai kombinasi: 5C2 = 10.</p></div>
+        <div><h3>Kenapa −2² hasilnya −4?</h3>
+        <p>Pangkat dikerjakan sebelum tanda minus. Tulis (−2)² kalau maksudnya minus dua dikuadratkan.</p></div>
+        <div><h3>Bagaimana memisahkan dua angka dalam kurung?</h3>
+        <p>Pakai titik koma, misalnya root(27;3), karena koma dipakai untuk desimal.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer class="kaki">
+    <p>© <span id="tahun">2026</span> itungaja.id. Hasil hitungan di sini perkiraan, bukan tagihan resmi.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalkulator Grafik Fungsi: Akar, Puncak, Integral</title>
+  <meta name="description" content="Gambar sampai tiga fungsi sekaligus. Cari titik potong, titik puncak, turunan, dan luas di bawah kurva langsung di browser.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://itungaja.id/kalkulator-grafik/">
+  <link rel="alternate" hreflang="id" href="https://itungaja.id/kalkulator-grafik/">
+  <link rel="alternate" hreflang="en" href="https://itungaja.id/en/graphing-calculator/">
+  <link rel="alternate" hreflang="x-default" href="https://itungaja.id/kalkulator-grafik/">
+  <meta property="og:url" content="https://itungaja.id/kalkulator-grafik/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="itungaja">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:title" content="Kalkulator Grafik Fungsi: Akar, Puncak, Integral">
+  <meta property="og:description" content="Gambar sampai tiga fungsi sekaligus. Cari titik potong, titik puncak, turunan, dan luas di bawah kurva langsung di browser.">
+  <meta property="og:image" content="https://itungaja.id/og/kalkulator-grafik.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="itungaja: Kalkulator grafik fungsi.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/situs.js"></script>
+  <script type="module" src="/js/plot.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Kalkulator grafik fungsi",
+      "url": "https://itungaja.id/kalkulator-grafik/",
+      "description": "Gambar sampai tiga fungsi sekaligus. Cari titik potong, titik puncak, turunan, dan luas di bawah kurva langsung di browser.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "id",
+      "dateModified": "2026-12-24",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "IDR"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Beranda",
+          "item": "https://itungaja.id/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Grafik",
+          "item": "https://itungaja.id/kalkulator-grafik/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="lompat" href="#isi">Langsung ke isi</a>
+  <p class="jam" role="timer">Waktu saat ini: <span class="jam-angka" id="jam-angka">--:--:--</span> <span id="jam-utc">(UTC)</span></p>
+  <header class="kepala">
+    <a href="/"><img src="/logo.svg" width="123" height="36" alt="itungaja, ke beranda"></a>
+    <nav class="cepat" aria-label="Menu cepat">
+      <a href="/kalkulator-ilmiah/">Ilmiah</a>
+      <a href="/kalkulator-kurs/">Kurs</a>
+      <a href="/pajak-imei/">Pajak IMEI</a>
+      <a href="/pindai-soal/">Pindai soal</a>
+    </nav>
+    <details class="menu" id="menu">
+      <summary>Menu</summary>
+      <nav aria-label="Semua menu">
+        <div>
+          <p>Kalkulator</p>
+          <a href="/kalkulator-saku/">Saku</a>
+          <a href="/kalkulator-ilmiah/">Ilmiah</a>
+          <a href="/kalkulator-grafik/" aria-current="page">Grafik</a>
+          <a href="/kalkulator-program/">Program</a>
+          <a href="/kalkulator-cetak/">Cetak struk</a>
+        </div>
+        <div>
+          <p>Uang</p>
+          <a href="/kalkulator-kurs/">Kurs</a>
+          <a href="/kalkulator-keuangan/">Keuangan</a>
+          <a href="/pajak-imei/">Pajak IMEI</a>
+        </div>
+        <div>
+          <p>Alat lain</p>
+          <a href="/pindai-soal/">Pindai soal</a>
+          <a href="/konversi-zona-waktu/">Zona waktu</a>
+          <a href="/#trik">Trik hitung</a>
+          <a href="/#tentang">Tentang</a>
+        </div>
+      </nav>
+    </details>
+    <a class="bahasa" href="/en/graphing-calculator/" hreflang="en" lang="en" aria-label="EN, English version"><img src="/flag-en.svg" width="24" height="16" alt="">EN</a>
+  </header>
+  <main id="isi">
+    <section class="lembar">
+      <h1 class="judul">Kalkulator grafik</h1>
+      <p>Tulis sampai tiga fungsi dalam x. Akar, titik puncak, dan luasnya dihitung untuk bagian grafik yang sedang tampil.</p>
+      <div class="hitung">
+        <form id="form-grafik" autocomplete="off">
+          <div class="isian"><label for="f"><span class="warna f"></span>f(x) =</label><input type="text" id="f" name="f" value="x^2 − 4" maxlength="200" autocapitalize="none" spellcheck="false" aria-describedby="f-galat"><small class="galat" id="f-galat" role="alert" hidden></small></div>
+          <div class="isian"><label for="g"><span class="warna g"></span>g(x) =</label><input type="text" id="g" name="g" value="2sin(x)" maxlength="200" autocapitalize="none" spellcheck="false" aria-describedby="g-galat"><small class="galat" id="g-galat" role="alert" hidden></small></div>
+          <div class="isian"><label for="h"><span class="warna h"></span>h(x) =</label><input type="text" id="h" name="h" value="" maxlength="200" autocapitalize="none" spellcheck="false" aria-describedby="h-galat"><small class="galat" id="h-galat" role="alert" hidden></small></div>
+          <fieldset class="isian">
+            <legend>Satuan sudut</legend>
+            <div class="pilih-baris">
+              <label class="pilihan"><input type="radio" name="sudut" value="rad" checked> Radian</label>
+              <label class="pilihan"><input type="radio" name="sudut" value="deg"> Derajat</label>
+            </div>
+          </fieldset>
+          <div class="tiga">
+            <div class="isian"><label for="titik">Nilai x</label><input type="text" inputmode="decimal" id="titik" name="titik" value="1" maxlength="60" ></div>
+            <div class="isian"><label for="a">Integral dari</label><input type="text" inputmode="decimal" id="a" name="a" value="0" maxlength="60" ></div>
+            <div class="isian"><label for="b">sampai</label><input type="text" inputmode="decimal" id="b" name="b" value="2" maxlength="60" ></div>
+          </div>
+        </form>
+        <div>
+          <canvas id="grafik" tabindex="0" role="img" aria-label="Grafik fungsi. Hasil analisisnya ada di tabel di bawah. Tombol panah menggeser, plus dan minus memperbesar."></canvas>
+          <p class="baca-titik" id="baca-titik"></p>
+          <div class="deret">
+            <button class="tombol kedua" type="button" id="zoom-dekat">Perbesar</button>
+            <button class="tombol kedua" type="button" id="zoom-jauh">Perkecil</button>
+            <button class="tombol kedua" type="button" id="zoom-awal">Tampilan awal</button>
+          </div>
+          <p class="catatan">Geser grafik dengan mouse atau jari. Cubit dengan dua jari untuk memperbesar.</p>
+        </div>
+      </div>
+    </section>
+    <section class="lembar putih dua">
+      <div>
+        <h2>Analisis</h2>
+        <div class="contoh gulir-x" tabindex="0" role="region" aria-label="Hasil analisis"><table class="analisis"><tbody id="analisis"></tbody></table></div>
+        <p class="catatan">Dihitung secara numerik, jadi hasilnya pendekatan.</p>
+      </div>
+      <div>
+        <h2>Tabel nilai</h2>
+        <div class="contoh" tabindex="0" role="region" aria-label="Tabel nilai fungsi"><table><tbody id="tabel-nilai"></tbody></table></div>
+      </div>
+    </section>
+    <section class="lembar kuning">
+      <h2>Cara menulis fungsi</h2>
+      <div class="tanya">
+        <div><h3>Pangkat dan akar</h3>
+        <p>x^2 untuk x kuadrat, sqrt(x) untuk akar, dan root(x;3) untuk akar pangkat tiga.</p></div>
+        <div><h3>Trigonometri dan log</h3>
+        <p>sin(x), cos(x), tan(x), ln(x), log(x), dan e^x. Tanda kali boleh dilewati: 3x atau 2sin(x).</p></div>
+        <div><h3>Apa arti turunan?</h3>
+        <p>Kemiringan grafik di titik x yang kamu isi. Nilai 0 berarti grafiknya mendatar di sana, biasanya di puncak atau lembah.</p></div>
+        <div><h3>Apa arti integral?</h3>
+        <p>Luas antara grafik dan sumbu x. Bagian di bawah sumbu dihitung negatif.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer class="kaki">
+    <p>© <span id="tahun">2026</span> itungaja.id. Hasil hitungan di sini perkiraan, bukan tagihan resmi.</p>
+  </footer>
+</body>
+</html>

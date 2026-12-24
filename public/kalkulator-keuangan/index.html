@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalkulator Keuangan: Cicilan, Bunga, Investasi, NPV</title>
+  <meta name="description" content="Hitung cicilan anuitas, flat, dan menurun, bunga majemuk, hasil investasi rutin, NPV, IRR, titik impas, dan proyeksi laba usaha.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://itungaja.id/kalkulator-keuangan/">
+  <link rel="alternate" hreflang="id" href="https://itungaja.id/kalkulator-keuangan/">
+  <link rel="alternate" hreflang="en" href="https://itungaja.id/en/financial-calculator/">
+  <link rel="alternate" hreflang="x-default" href="https://itungaja.id/kalkulator-keuangan/">
+  <meta property="og:url" content="https://itungaja.id/kalkulator-keuangan/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="itungaja">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:title" content="Kalkulator Keuangan: Cicilan, Bunga, Investasi, NPV">
+  <meta property="og:description" content="Hitung cicilan anuitas, flat, dan menurun, bunga majemuk, hasil investasi rutin, NPV, IRR, titik impas, dan proyeksi laba usaha.">
+  <meta property="og:image" content="https://itungaja.id/og/kalkulator-keuangan.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="itungaja: Kalkulator keuangan.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/situs.js"></script>
+  <script type="module" src="/js/keuangan-ui.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Kalkulator keuangan",
+      "url": "https://itungaja.id/kalkulator-keuangan/",
+      "description": "Hitung cicilan anuitas, flat, dan menurun, bunga majemuk, hasil investasi rutin, NPV, IRR, titik impas, dan proyeksi laba usaha.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "id",
+      "dateModified": "2026-12-24",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "IDR"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Beranda",
+          "item": "https://itungaja.id/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Keuangan",
+          "item": "https://itungaja.id/kalkulator-keuangan/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="lompat" href="#isi">Langsung ke isi</a>
+  <p class="jam" role="timer">Waktu saat ini: <span class="jam-angka" id="jam-angka">--:--:--</span> <span id="jam-utc">(UTC)</span></p>
+  <header class="kepala">
+    <a href="/"><img src="/logo.svg" width="123" height="36" alt="itungaja, ke beranda"></a>
+    <nav class="cepat" aria-label="Menu cepat">
+      <a href="/kalkulator-ilmiah/">Ilmiah</a>
+      <a href="/kalkulator-kurs/">Kurs</a>
+      <a href="/pajak-imei/">Pajak IMEI</a>
+      <a href="/pindai-soal/">Pindai soal</a>
+    </nav>
+    <details class="menu" id="menu">
+      <summary>Menu</summary>
+      <nav aria-label="Semua menu">
+        <div>
+          <p>Kalkulator</p>
+          <a href="/kalkulator-saku/">Saku</a>
+          <a href="/kalkulator-ilmiah/">Ilmiah</a>
+          <a href="/kalkulator-grafik/">Grafik</a>
+          <a href="/kalkulator-program/">Program</a>
+          <a href="/kalkulator-cetak/">Cetak struk</a>
+        </div>
+        <div>
+          <p>Uang</p>
+          <a href="/kalkulator-kurs/">Kurs</a>
+          <a href="/kalkulator-keuangan/" aria-current="page">Keuangan</a>
+          <a href="/pajak-imei/">Pajak IMEI</a>
+        </div>
+        <div>
+          <p>Alat lain</p>
+          <a href="/pindai-soal/">Pindai soal</a>
+          <a href="/konversi-zona-waktu/">Zona waktu</a>
+          <a href="/#trik">Trik hitung</a>
+          <a href="/#tentang">Tentang</a>
+        </div>
+      </nav>
+    </details>
+    <a class="bahasa" href="/en/financial-calculator/" hreflang="en" lang="en" aria-label="EN, English version"><img src="/flag-en.svg" width="24" height="16" alt="">EN</a>
+  </header>
+  <main id="isi">
+    <section class="lembar">
+      <h1 class="judul">Kalkulator keuangan</h1>
+      <p>Pilih hitungannya, lalu ganti angkanya. Semua jumlah memakai mata uang yang sama, misalnya rupiah.</p>
+      <details class="uang" name="keuangan" id="cicilan" open>
+        <summary><h2>Cicilan pinjaman</h2></summary>
+        <p>Untuk KPR, kredit motor, mobil, atau pinjaman usaha, lengkap dengan jadwal tiap bulan.</p>
+        <div class="hitung">
+          <form data-hitung="cicilan" autocomplete="off">
+            <div class="isian"><label for="c-pokok">Jumlah pinjaman</label><input type="text" inputmode="decimal" id="c-pokok" name="pokok" value="200.000.000" maxlength="400" data-min="1" data-maks="1000000000000000"><small class="galat" role="alert" hidden></small></div>
+            <div class="isian"><label for="c-bunga">Bunga per tahun (%)</label><input type="text" inputmode="decimal" id="c-bunga" name="bunga" value="9" maxlength="400" data-min="0" data-maks="1000"><small class="galat" role="alert" hidden></small></div>
+            <div class="isian"><label for="c-bulan">Lama (bulan)</label><input type="text" inputmode="decimal" id="c-bulan" name="bulan" value="60" maxlength="400" data-min="1" data-maks="600" data-bulat><small class="galat" role="alert" hidden></small></div>
+            <div class="isian"><label for="c-metode">Cara hitung bunga</label><select id="c-metode" name="metode"><option value="anuitas">Anuitas: cicilan tetap</option><option value="menurun">Efektif: cicilan menurun</option><option value="flat">Flat: bunga dari pinjaman awal</option></select></div>
+          </form>
+          <div class="nota">
+            <table class="susun">
+              <tr><th scope="row">Pinjaman</th><td data-nilai="pokok">–</td><td></td></tr>
+              <tr><th scope="row">Total bunga</th><td data-nilai="totalBunga">–</td><td>+</td></tr>
+              <tr class="garis"><th scope="row">Total dibayar</th><td data-nilai="total">–</td><td></td></tr>
+              <tr class="mulai"><th scope="row">Cicilan terakhir</th><td data-nilai="terakhir">–</td><td></td></tr>
+              <tr class="garis total"><th scope="row">Cicilan pertama</th><td data-nilai="pertama" aria-live="polite">–</td><td></td></tr>
+            </table>
+            <p class="catatan">Belum termasuk biaya admin, provisi, dan asuransi.</p>
+            <div class="contoh gulir" tabindex="0" role="region" aria-label="Rincian: Cicilan pinjaman">
+              <table>
+                <thead><tr><th scope="col">Bulan</th><th scope="col">Cicilan</th><th scope="col">Pokok</th><th scope="col">Bunga</th><th scope="col">Sisa</th></tr></thead>
+                <tbody data-baris></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </details>
+      <details class="uang" name="keuangan" id="bunga">
+        <summary><h2>Bunga tunggal dan majemuk</h2></summary>
+        <p>Lihat berapa uang bertambah kalau didiamkan.</p>
+        <div class="hitung">
+          <form data-hitung="bunga" autocomplete="off">
+            <div class="isian"><label for="b-pokok">Uang awal</label><input type="text" inputmode="decimal" id="b-pokok" name="pokok" value="10.000.000" maxlength="400" data-min="0" data-maks="1000000000000000"><small class="galat" role="alert" hidden></small></div>
+            <div class="isian"><label for="b-bunga">Bunga per tahun (%)</label><input type="text" inputmode="decimal" id="b-bunga" name="bunga" value="6" maxlength="400" data-min="0" data-maks="1000"><small class="galat" role="alert" hidden></small></div>
+            <div class="isian"><label for="b-tahun">Lama (tahun)</label><input type="text" inputmode="decimal" id="b-tahun" name="tahun" value="5" maxlength="400" data-min="0" data-maks="100"><small class="galat" role="alert" hidden></small></div>
+            <div class="isian"><label for="b-jenis">Jenis bunga</label><select id="b-jenis" name="jenis"><option value="12">Majemuk tiap bulan</option><option value="4">Majemuk tiap 3 bulan</option><option value="1">Majemuk tiap tahun</option><option value="365">Majemuk tiap hari</option><option value="tunggal">Bunga tunggal</option></select></div>
+          </form>
+          <div class="nota">
+            <table class="susun">
+              <tr><th scope="row">Uang awal</th><td data-nilai="pokok">–</td><td></td></tr>
+              <tr><th scope="row">Bunga</th><td data-nilai="bunga">–</td><td>+</td></tr>
+              <tr class="garis total"><th scope="row">Uang akhir</th><td data-nilai="akhir" aria-live="polite">–</td><td></td></tr>
+              <tr><th scope="row">Bunga efektif setahun</th><td data-nilai="efektif">–</td><td></td></tr>
+            </table>
+            <p class="catatan">Belum dipotong pajak bunga.</p>
+          </div>
+        </div>
+      </details>
+      <details class="uang" name="keuangan" id="investasi">
+        <summary><h2>Investasi rutin</h2></summary>
+        <p>Untuk tabungan, reksa dana, atau dana pensiun dengan setoran tiap akhir bulan.</p>
+        <div class="hitung">
+          <form data-hitung="investasi" autocomplete="off">
+            <div class="isian"><label for="i-awal">Modal awal</label><input type="text" inputmode="decimal" id="i-awal" name="awal" value="5.000.000" maxlength="400" data-min="0" data-maks="1000000000000000"><small class="galat" role="alert" hidden></small></div>
+            <div class="isian"><label for="i-setoran">Setoran per bulan</label><input type="text" inputmode="decimal" id="i-setoran" name="setoran" value="1.000.000" maxlength="400" data-min="0" data-maks="1000000000000000"><small class="galat" role="alert" hidden></small></div>
+            <div class="isian"><label for="i-bunga">Perkiraan hasil per tahun (%)</label><input type="text" inputmode="decimal" id="i-bunga" name="bunga" value="8" maxlength="400" data-min="-99" data-maks="1000"><small class="galat" role="alert" hidden></small></div>
+            <div class="isian"><label for="i-tahun">Lama (tahun)</label><input type="text" inputmode="decimal" id="i-tahun" name="tahun" value="10" maxlength="400" data-min="1" data-maks="60" data-bulat><small class="galat" role="alert" hidden></small></div>
+          </form>
+          <div class="nota">
+            <table class="susun">
+              <tr><th scope="row">Total disetor</th><td data-nilai="setor">–</td><td></td></tr>
+              <tr><th scope="row">Hasil investasi</th><td data-nilai="hasil">–</td><td>+</td></tr>
+              <tr class="garis total"><th scope="row">Nilai akhir</th><td data-nilai="saldo" aria-live="polite">–</td><td></td></tr>
+            </table>
+            <p class="catatan">Hasil investasi tidak pasti dan bisa rugi.</p>
+            <div class="contoh gulir" tabindex="0" role="region" aria-label="Rincian: Investasi rutin">
+              <table>
+                <thead><tr><th scope="col">Tahun</th><th scope="col">Disetor</th><th scope="col">Hasil</th><th scope="col">Nilai</th></tr></thead>
+                <tbody data-baris></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </details>
+      <details class="uang" name="keuangan" id="arus">
+        <summary><h2>Arus kas: NPV dan IRR</h2></summary>
+        <p>Menilai apakah sebuah usaha atau proyek layak dibiayai.</p>
+        <div class="hitung">
+          <form data-hitung="arus" autocomplete="off">
+            <div class="isian"><label for="a-modal">Modal di awal</label><input type="text" inputmode="decimal" id="a-modal" name="modal" value="100.000.000" maxlength="400" data-min="1" data-maks="1000000000000000"><small class="galat" role="alert" hidden></small></div>
+            <div class="isian"><label for="a-masuk">Uang masuk bersih tiap tahun</label><input type="text" inputmode="text" id="a-masuk" name="masuk" value="30.000.000; 40.000.000; 50.000.000; 50.000.000" maxlength="400" data-min="-1000000000000000" data-maks="1000000000000000" data-daftar><small>Pisahkan tiap tahun dengan titik koma (;). Pakai tanda minus kalau rugi.</small><small class="galat" role="alert" hidden></small></div>
+            <div class="isian"><label for="a-bunga">Tingkat diskonto per tahun (%)</label><input type="text" inputmode="decimal" id="a-bunga" name="bunga" value="10" maxlength="400" data-min="-99" data-maks="1000"><small class="galat" role="alert" hidden></small></div>
+          </form>
+          <div class="nota">
+            <table class="susun">
+              <tr><th scope="row">Nilai kini uang masuk</th><td data-nilai="kini">–</td><td></td></tr>
+              <tr><th scope="row">Modal</th><td data-nilai="modal">–</td><td>−</td></tr>
+              <tr class="garis total"><th scope="row">NPV</th><td data-nilai="npv" aria-live="polite">–</td><td></td></tr>
+              <tr><th scope="row">IRR</th><td data-nilai="irr">–</td><td></td></tr>
+              <tr><th scope="row">Balik modal</th><td data-nilai="balik">–</td><td></td></tr>
+            </table>
+            <p class="catatan">NPV di atas 0 berarti hasilnya melebihi tingkat diskonto.</p>
+            <div class="contoh gulir" tabindex="0" role="region" aria-label="Rincian: Arus kas: NPV dan IRR">
+              <table>
+                <thead><tr><th scope="col">Tahun</th><th scope="col">Arus kas</th><th scope="col">Nilai kini</th><th scope="col">Kumulatif</th></tr></thead>
+                <tbody data-baris></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </details>
+      <details class="uang" name="keuangan" id="model">
+        <summary><h2>Model keuangan usaha</h2></summary>
+        <p>Proyeksi laba beberapa tahun dan titik impas.</p>
+        <div class="hitung">
+          <form data-hitung="model" autocomplete="off">
+            <div class="isian"><label for="m-pendapatan">Pendapatan tahun pertama</label><input type="text" inputmode="decimal" id="m-pendapatan" name="pendapatan" value="500.000.000" maxlength="400" data-min="1" data-maks="1000000000000000"><small class="galat" role="alert" hidden></small></div>
+            <div class="isian"><label for="m-tumbuh">Pertumbuhan pendapatan per tahun (%)</label><input type="text" inputmode="decimal" id="m-tumbuh" name="tumbuh" value="10" maxlength="400" data-min="-99" data-maks="1000"><small class="galat" role="alert" hidden></small></div>
+            <div class="isian"><label for="m-variabel">Biaya variabel (% dari pendapatan)</label><input type="text" inputmode="decimal" id="m-variabel" name="variabel" value="60" maxlength="400" data-min="0" data-maks="1000"><small class="galat" role="alert" hidden></small></div>
+            <div class="isian"><label for="m-tetap">Biaya tetap per tahun</label><input type="text" inputmode="decimal" id="m-tetap" name="tetap" value="120.000.000" maxlength="400" data-min="0" data-maks="1000000000000000"><small class="galat" role="alert" hidden></small></div>
+            <div class="isian"><label for="m-naikTetap">Kenaikan biaya tetap per tahun (%)</label><input type="text" inputmode="decimal" id="m-naikTetap" name="naikTetap" value="5" maxlength="400" data-min="-99" data-maks="1000"><small class="galat" role="alert" hidden></small></div>
+            <div class="isian"><label for="m-pajak">Pajak dari laba (%)</label><input type="text" inputmode="decimal" id="m-pajak" name="pajak" value="22" maxlength="400" data-min="0" data-maks="100"><small class="galat" role="alert" hidden></small></div>
+            <div class="isian"><label for="m-tahun">Jumlah tahun</label><input type="text" inputmode="decimal" id="m-tahun" name="tahun" value="5" maxlength="400" data-min="1" data-maks="30" data-bulat><small class="galat" role="alert" hidden></small></div>
+          </form>
+          <div class="nota">
+            <table class="susun">
+              <tr><th scope="row">Titik impas tahun pertama</th><td data-nilai="impas">–</td><td></td></tr>
+              <tr><th scope="row">Marjin laba tahun terakhir</th><td data-nilai="marjin">–</td><td></td></tr>
+              <tr class="garis total"><th scope="row">Total laba bersih</th><td data-nilai="total" aria-live="polite">–</td><td></td></tr>
+            </table>
+            <p class="catatan">Kerugian tidak dikompensasikan ke pajak tahun berikutnya.</p>
+            <div class="contoh gulir" tabindex="0" role="region" aria-label="Rincian: Model keuangan usaha">
+              <table>
+                <thead><tr><th scope="col">Tahun</th><th scope="col">Pendapatan</th><th scope="col">Biaya</th><th scope="col">Laba bersih</th><th scope="col">Kumulatif</th></tr></thead>
+                <tbody data-baris></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </details>
+    </section>
+    <section class="lembar kuning">
+      <h2>Yang sering ditanyakan</h2>
+      <div class="tanya">
+        <div><h3>Kenapa bunga flat terlihat murah?</h3>
+        <p>Bunga flat selalu dihitung dari pinjaman awal, walau sisa utangmu sudah berkurang. Bunga flat 6% setahun kira-kira setara 11% efektif. Bandingkan dengan melihat total bunganya.</p></div>
+        <div><h3>Apa itu IRR?</h3>
+        <p>IRR adalah tingkat hasil per tahun yang membuat NPV tepat nol. Kalau IRR lebih tinggi dari bunga pinjamanmu, proyeknya masih menyisakan untung.</p></div>
+        <div><h3>Apa itu titik impas?</h3>
+        <p>Pendapatan minimal supaya tidak rugi: biaya tetap ÷ (1 − persen biaya variabel).</p></div>
+        <div><h3>Apakah ini saran keuangan?</h3>
+        <p>Bukan. Hasilnya perkiraan dari angka yang kamu isi. Tagihan resmi mengikuti perjanjian dengan bank atau lembaga keuanganmu.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer class="kaki">
+    <p>© <span id="tahun">2026</span> itungaja.id. Hasil hitungan di sini perkiraan, bukan tagihan resmi.</p>
+  </footer>
+</body>
+</html>

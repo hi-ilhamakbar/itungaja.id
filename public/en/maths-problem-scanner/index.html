@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maths Problem Scanner with Step-by-Step Answers</title>
+  <meta name="description" content="Take a photo of a sum or equation and see the answer worked out step by step. The photo is processed on your device and never sent.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://itungaja.id/en/maths-problem-scanner/">
+  <link rel="alternate" hreflang="id" href="https://itungaja.id/pindai-soal/">
+  <link rel="alternate" hreflang="en" href="https://itungaja.id/en/maths-problem-scanner/">
+  <link rel="alternate" hreflang="x-default" href="https://itungaja.id/pindai-soal/">
+  <meta property="og:url" content="https://itungaja.id/en/maths-problem-scanner/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="itungaja">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta property="og:title" content="Maths Problem Scanner with Step-by-Step Answers">
+  <meta property="og:description" content="Take a photo of a sum or equation and see the answer worked out step by step. The photo is processed on your device and never sent.">
+  <meta property="og:image" content="https://itungaja.id/og/en-maths-problem-scanner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="itungaja: Scan it, see the steps.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/situs.js"></script>
+  <script type="module" src="/js/pindai.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Scan it, see the steps",
+      "url": "https://itungaja.id/en/maths-problem-scanner/",
+      "description": "Take a photo of a sum or equation and see the answer worked out step by step. The photo is processed on your device and never sent.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "en",
+      "dateModified": "2026-12-24",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "IDR"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://itungaja.id/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Scan a problem",
+          "item": "https://itungaja.id/en/maths-problem-scanner/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="lompat" href="#isi">Skip to content</a>
+  <p class="jam" role="timer">Current time: <span class="jam-angka" id="jam-angka">--:--:--</span> <span id="jam-utc">(UTC)</span></p>
+  <header class="kepala">
+    <a href="/en/"><img src="/logo.svg" width="123" height="36" alt="itungaja, home"></a>
+    <nav class="cepat" aria-label="Quick menu">
+      <a href="/en/scientific-calculator/">Scientific</a>
+      <a href="/en/currency-converter/">Currency</a>
+      <a href="/en/imei-tax/">IMEI tax</a>
+      <a href="/en/maths-problem-scanner/" aria-current="page">Scan a problem</a>
+    </nav>
+    <details class="menu" id="menu">
+      <summary>Menu</summary>
+      <nav aria-label="All tools">
+        <div>
+          <p>Calculators</p>
+          <a href="/en/pocket-calculator/">Pocket</a>
+          <a href="/en/scientific-calculator/">Scientific</a>
+          <a href="/en/graphing-calculator/">Graphing</a>
+          <a href="/en/programmable-calculator/">Programmable</a>
+          <a href="/en/printing-calculator/">Printing</a>
+        </div>
+        <div>
+          <p>Money</p>
+          <a href="/en/currency-converter/">Currency</a>
+          <a href="/en/financial-calculator/">Financial</a>
+          <a href="/en/imei-tax/">IMEI tax</a>
+        </div>
+        <div>
+          <p>Other tools</p>
+          <a href="/en/maths-problem-scanner/" aria-current="page">Scan a problem</a>
+          <a href="/en/time-zone-converter/">Time zones</a>
+          <a href="/en/#trik">Maths tricks</a>
+          <a href="/en/#about">About</a>
+        </div>
+      </nav>
+    </details>
+    <a class="bahasa" href="/pindai-soal/" hreflang="id" lang="id" aria-label="ID, versi bahasa Indonesia"><img src="/flag-id.svg" width="24" height="16" alt="">ID</a>
+  </header>
+  <main id="isi">
+    <section class="lembar">
+      <h1 class="judul">Scan a problem, see the steps</h1>
+      <p>Photograph a printed sum or equation. Check the text it read, then see it worked out in order until the answer is found.</p>
+      <div class="hitung">
+        <form id="form-soal" autocomplete="off">
+          <div class="deret">
+            <label class="tombol berkas">Open camera<input type="file" id="kamera" accept="image/*" capture="environment"></label>
+            <label class="tombol kedua berkas">Choose a photo<input type="file" id="galeri" accept="image/*"></label>
+          </div>
+          <p class="catatan" id="status" role="status">The photo is processed on your device and is not sent anywhere.</p>
+          <canvas id="pratinjau" role="img" aria-label="Problem photo" hidden></canvas>
+          <div class="isian"><label for="soal">Problems, one per line</label><textarea id="soal" rows="4" maxlength="2000" spellcheck="false" autocapitalize="none" aria-describedby="soal-bantu">12 + 8 × (5 − 2)
+2x + 5 = 15</textarea><small id="soal-bantu">Correct anything misread here, or just type a problem.</small></div>
+          <div class="deret"><button class="tombol" type="submit">Solve</button></div>
+        </form>
+        <div id="jawaban" aria-live="polite"></div>
+      </div>
+    </section>
+    <section class="lembar kuning">
+      <h2>What it can and cannot do</h2>
+      <div class="tanya">
+        <div><h3>What it solves</h3>
+        <p>Add, subtract, multiply, divide, brackets, powers, roots, percentages and functions such as sin and log. Also linear and quadratic equations with one unknown, such as x² − 5x + 6 = 0.</p></div>
+        <div><h3>What it does not solve</h3>
+        <p>Word problems, stacked fractions, handwriting, geometry with drawings, and equations with two or more unknowns.</p></div>
+        <div><h3>Getting a clear photo</h3>
+        <p>Hold the camera close and straight on, in good light. Try to fit only the problem in the picture.</p></div>
+        <div><h3>Lost a power?</h3>
+        <p>Small powers are often misread. Write x^2 for x squared in the text box.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer class="kaki">
+    <p>© <span id="tahun">2026</span> itungaja.id. Results here are estimates, not an official bill.</p>
+  </footer>
+</body>
+</html>

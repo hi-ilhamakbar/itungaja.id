@@ -1,1 +1,1 @@
-{ "private": true, "type": "module", "scripts": { "test": "node --test", "start": "python3 -m http.server 8000 -d public" } }
+{ "private": true, "type": "module", "scripts": { "test": "node --test", "halaman": "node scripts/halaman.js", "start": "python3 -m http.server 8000 -d public" } }

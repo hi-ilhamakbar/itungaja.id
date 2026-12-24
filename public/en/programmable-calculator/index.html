@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Programmable Calculator: Save Formulas in BASIC</title>
+  <meta name="description" content="Write formulas or loops in a small BASIC-like language, save them in your browser and run them again with new numbers.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://itungaja.id/en/programmable-calculator/">
+  <link rel="alternate" hreflang="id" href="https://itungaja.id/kalkulator-program/">
+  <link rel="alternate" hreflang="en" href="https://itungaja.id/en/programmable-calculator/">
+  <link rel="alternate" hreflang="x-default" href="https://itungaja.id/kalkulator-program/">
+  <meta property="og:url" content="https://itungaja.id/en/programmable-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="itungaja">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta property="og:title" content="Programmable Calculator: Save Formulas in BASIC">
+  <meta property="og:description" content="Write formulas or loops in a small BASIC-like language, save them in your browser and run them again with new numbers.">
+  <meta property="og:image" content="https://itungaja.id/og/en-programmable-calculator.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="itungaja: Programmable calculator.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/situs.js"></script>
+  <script type="module" src="/js/program-ui.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Programmable calculator",
+      "url": "https://itungaja.id/en/programmable-calculator/",
+      "description": "Write formulas or loops in a small BASIC-like language, save them in your browser and run them again with new numbers.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "en",
+      "dateModified": "2026-12-24",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "IDR"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://itungaja.id/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Programmable",
+          "item": "https://itungaja.id/en/programmable-calculator/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="lompat" href="#isi">Skip to content</a>
+  <p class="jam" role="timer">Current time: <span class="jam-angka" id="jam-angka">--:--:--</span> <span id="jam-utc">(UTC)</span></p>
+  <header class="kepala">
+    <a href="/en/"><img src="/logo.svg" width="123" height="36" alt="itungaja, home"></a>
+    <nav class="cepat" aria-label="Quick menu">
+      <a href="/en/scientific-calculator/">Scientific</a>
+      <a href="/en/currency-converter/">Currency</a>
+      <a href="/en/imei-tax/">IMEI tax</a>
+      <a href="/en/maths-problem-scanner/">Scan a problem</a>
+    </nav>
+    <details class="menu" id="menu">
+      <summary>Menu</summary>
+      <nav aria-label="All tools">
+        <div>
+          <p>Calculators</p>
+          <a href="/en/pocket-calculator/">Pocket</a>
+          <a href="/en/scientific-calculator/">Scientific</a>
+          <a href="/en/graphing-calculator/">Graphing</a>
+          <a href="/en/programmable-calculator/" aria-current="page">Programmable</a>
+          <a href="/en/printing-calculator/">Printing</a>
+        </div>
+        <div>
+          <p>Money</p>
+          <a href="/en/currency-converter/">Currency</a>
+          <a href="/en/financial-calculator/">Financial</a>
+          <a href="/en/imei-tax/">IMEI tax</a>
+        </div>
+        <div>
+          <p>Other tools</p>
+          <a href="/en/maths-problem-scanner/">Scan a problem</a>
+          <a href="/en/time-zone-converter/">Time zones</a>
+          <a href="/en/#trik">Maths tricks</a>
+          <a href="/en/#about">About</a>
+        </div>
+      </nav>
+    </details>
+    <a class="bahasa" href="/kalkulator-program/" hreflang="id" lang="id" aria-label="ID, versi bahasa Indonesia"><img src="/flag-id.svg" width="24" height="16" alt="">ID</a>
+  </header>
+  <main id="isi">
+    <section class="lembar">
+      <h1 class="judul">Programmable calculator</h1>
+      <p>Write a formula once, save it and use it again and again. The language is like BASIC on older calculators.</p>
+      <form id="form-program" class="hitung" autocomplete="off">
+        <div>
+          <div class="isian"><label for="contoh">Start from an example</label><select id="contoh" name="contoh"><option value="">Choose an example</option><option value="diskon">Stacked discounts</option><option value="tabungan">Savings by year</option><option value="prima">Prime numbers</option></select></div>
+          <div class="isian"><label for="kode">Program</label><textarea id="kode" rows="13" maxlength="20000" spellcheck="false" autocapitalize="none" wrap="off"></textarea></div>
+          <div class="isian"><label for="nama">Program name</label><input type="text" id="nama" maxlength="60" value="Stacked discounts"></div>
+          <div class="deret"><button class="tombol kedua" type="button" id="simpan">Save</button></div>
+          <div class="isian"><label for="tersimpan">Saved programs</label><select id="tersimpan" name="tersimpan"></select></div>
+          <div class="deret"><button class="tombol kedua" type="button" id="hapus" disabled>Delete</button></div>
+          <p class="catatan" id="status" role="status"></p>
+        </div>
+        <div class="nota">
+          <div id="masukan"></div>
+          <div class="deret"><button class="tombol" type="submit">Run</button></div>
+          <h2 class="kecil">Output</h2>
+          <pre id="keluaran" role="status" tabindex="0"></pre>
+        </div>
+      </form>
+    </section>
+    <section class="lembar putih">
+      <div class="baca"><h2>Commands</h2></div>
+      <div class="contoh kiri" tabindex="0" role="region" aria-label="Commands">
+        <table>
+          <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>INPUT a "Price"</code></th><td>Asks for a number before the program runs</td></tr>
+            <tr><th scope="row"><code>b = a * 1.11</code></th><td>Works out a value and keeps it as b</td></tr>
+            <tr><th scope="row"><code>PRINT "Total", b</code></th><td>Shows text and numbers</td></tr>
+            <tr><th scope="row"><code>IF b &gt; 100 THEN … ELSE … END IF</code></th><td>Chooses what to do by a condition</td></tr>
+            <tr><th scope="row"><code>FOR i = 1 TO 10 STEP 2 … NEXT</code></th><td>Repeats a set number of times</td></tr>
+            <tr><th scope="row"><code>WHILE b &gt; 1 … WEND</code></th><td>Repeats while a condition is true</td></tr>
+            <tr><th scope="row"><code>END</code></th><td>Stops</td></tr>
+            <tr><th scope="row"><code>REM</code></th><td>A note that is not run</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="lembar kuning">
+      <h2>Good to know</h2>
+      <div class="tanya">
+        <div><h3>Decimal points</h3>
+        <p>Inside a program write decimals with a point (1.5) and leave out thousands separators. In the input boxes, type numbers as usual.</p></div>
+        <div><h3>Which functions can I use?</h3>
+        <p>Everything in the <a href="/en/scientific-calculator/">scientific calculator</a>, such as sqrt(x), round(x, 2) and log(x). Angles are in radians.</p></div>
+        <div><h3>Where are programs saved?</h3>
+        <p>Only in this browser. Clearing browser data removes them, so copy anything important elsewhere.</p></div>
+        <div><h3>What if a loop never ends?</h3>
+        <p>It stops by itself after 300,000 steps and tells you which line was running.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer class="kaki">
+    <p>© <span id="tahun">2026</span> itungaja.id. Results here are estimates, not an official bill.</p>
+  </footer>
+</body>
+</html>

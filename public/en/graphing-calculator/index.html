@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Graphing Calculator: Plot Functions, Roots, Integrals</title>
+  <meta name="description" content="Plot up to three functions at once. Find roots, turning points, intersections, derivatives and integrals in your browser.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://itungaja.id/en/graphing-calculator/">
+  <link rel="alternate" hreflang="id" href="https://itungaja.id/kalkulator-grafik/">
+  <link rel="alternate" hreflang="en" href="https://itungaja.id/en/graphing-calculator/">
+  <link rel="alternate" hreflang="x-default" href="https://itungaja.id/kalkulator-grafik/">
+  <meta property="og:url" content="https://itungaja.id/en/graphing-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="itungaja">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta property="og:title" content="Graphing Calculator: Plot Functions, Roots, Integrals">
+  <meta property="og:description" content="Plot up to three functions at once. Find roots, turning points, intersections, derivatives and integrals in your browser.">
+  <meta property="og:image" content="https://itungaja.id/og/en-graphing-calculator.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="itungaja: Graphing calculator.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/situs.js"></script>
+  <script type="module" src="/js/plot.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Graphing calculator",
+      "url": "https://itungaja.id/en/graphing-calculator/",
+      "description": "Plot up to three functions at once. Find roots, turning points, intersections, derivatives and integrals in your browser.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "en",
+      "dateModified": "2026-12-24",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "IDR"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://itungaja.id/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Graphing",
+          "item": "https://itungaja.id/en/graphing-calculator/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="lompat" href="#isi">Skip to content</a>
+  <p class="jam" role="timer">Current time: <span class="jam-angka" id="jam-angka">--:--:--</span> <span id="jam-utc">(UTC)</span></p>
+  <header class="kepala">
+    <a href="/en/"><img src="/logo.svg" width="123" height="36" alt="itungaja, home"></a>
+    <nav class="cepat" aria-label="Quick menu">
+      <a href="/en/scientific-calculator/">Scientific</a>
+      <a href="/en/currency-converter/">Currency</a>
+      <a href="/en/imei-tax/">IMEI tax</a>
+      <a href="/en/maths-problem-scanner/">Scan a problem</a>
+    </nav>
+    <details class="menu" id="menu">
+      <summary>Menu</summary>
+      <nav aria-label="All tools">
+        <div>
+          <p>Calculators</p>
+          <a href="/en/pocket-calculator/">Pocket</a>
+          <a href="/en/scientific-calculator/">Scientific</a>
+          <a href="/en/graphing-calculator/" aria-current="page">Graphing</a>
+          <a href="/en/programmable-calculator/">Programmable</a>
+          <a href="/en/printing-calculator/">Printing</a>
+        </div>
+        <div>
+          <p>Money</p>
+          <a href="/en/currency-converter/">Currency</a>
+          <a href="/en/financial-calculator/">Financial</a>
+          <a href="/en/imei-tax/">IMEI tax</a>
+        </div>
+        <div>
+          <p>Other tools</p>
+          <a href="/en/maths-problem-scanner/">Scan a problem</a>
+          <a href="/en/time-zone-converter/">Time zones</a>
+          <a href="/en/#trik">Maths tricks</a>
+          <a href="/en/#about">About</a>
+        </div>
+      </nav>
+    </details>
+    <a class="bahasa" href="/kalkulator-grafik/" hreflang="id" lang="id" aria-label="ID, versi bahasa Indonesia"><img src="/flag-id.svg" width="24" height="16" alt="">ID</a>
+  </header>
+  <main id="isi">
+    <section class="lembar">
+      <h1 class="judul">Graphing calculator</h1>
+      <p>Enter up to three functions of x. Roots, turning points and areas are worked out for the part of the graph on screen.</p>
+      <div class="hitung">
+        <form id="form-grafik" autocomplete="off">
+          <div class="isian"><label for="f"><span class="warna f"></span>f(x) =</label><input type="text" id="f" name="f" value="x^2 − 4" maxlength="200" autocapitalize="none" spellcheck="false" aria-describedby="f-galat"><small class="galat" id="f-galat" role="alert" hidden></small></div>
+          <div class="isian"><label for="g"><span class="warna g"></span>g(x) =</label><input type="text" id="g" name="g" value="2sin(x)" maxlength="200" autocapitalize="none" spellcheck="false" aria-describedby="g-galat"><small class="galat" id="g-galat" role="alert" hidden></small></div>
+          <div class="isian"><label for="h"><span class="warna h"></span>h(x) =</label><input type="text" id="h" name="h" value="" maxlength="200" autocapitalize="none" spellcheck="false" aria-describedby="h-galat"><small class="galat" id="h-galat" role="alert" hidden></small></div>
+          <fieldset class="isian">
+            <legend>Angle unit</legend>
+            <div class="pilih-baris">
+              <label class="pilihan"><input type="radio" name="sudut" value="rad" checked> Radians</label>
+              <label class="pilihan"><input type="radio" name="sudut" value="deg"> Degrees</label>
+            </div>
+          </fieldset>
+          <div class="tiga">
+            <div class="isian"><label for="titik">Value of x</label><input type="text" inputmode="decimal" id="titik" name="titik" value="1" maxlength="60" ></div>
+            <div class="isian"><label for="a">Integral from</label><input type="text" inputmode="decimal" id="a" name="a" value="0" maxlength="60" ></div>
+            <div class="isian"><label for="b">to</label><input type="text" inputmode="decimal" id="b" name="b" value="2" maxlength="60" ></div>
+          </div>
+        </form>
+        <div>
+          <canvas id="grafik" tabindex="0" role="img" aria-label="Function graph. The analysis is in the table below. Arrow keys move it, plus and minus zoom."></canvas>
+          <p class="baca-titik" id="baca-titik"></p>
+          <div class="deret">
+            <button class="tombol kedua" type="button" id="zoom-dekat">Zoom in</button>
+            <button class="tombol kedua" type="button" id="zoom-jauh">Zoom out</button>
+            <button class="tombol kedua" type="button" id="zoom-awal">Reset view</button>
+          </div>
+          <p class="catatan">Drag the graph with a mouse or finger. Pinch to zoom.</p>
+        </div>
+      </div>
+    </section>
+    <section class="lembar putih dua">
+      <div>
+        <h2>Analysis</h2>
+        <div class="contoh gulir-x" tabindex="0" role="region" aria-label="Analysis results"><table class="analisis"><tbody id="analisis"></tbody></table></div>
+        <p class="catatan">Worked out numerically, so results are approximate.</p>
+      </div>
+      <div>
+        <h2>Table of values</h2>
+        <div class="contoh" tabindex="0" role="region" aria-label="Function values"><table><tbody id="tabel-nilai"></tbody></table></div>
+      </div>
+    </section>
+    <section class="lembar kuning">
+      <h2>How to write a function</h2>
+      <div class="tanya">
+        <div><h3>Powers and roots</h3>
+        <p>x^2 for x squared, sqrt(x) for a square root and root(x;3) for a cube root.</p></div>
+        <div><h3>Trigonometry and logs</h3>
+        <p>sin(x), cos(x), tan(x), ln(x), log(x) and e^x. You can leave out the times sign: 3x or 2sin(x).</p></div>
+        <div><h3>What does the derivative mean?</h3>
+        <p>The slope of the graph at the x you enter. A value of 0 means it is level there, usually at a maximum or minimum.</p></div>
+        <div><h3>What does the integral mean?</h3>
+        <p>The area between the graph and the x-axis. Parts below the axis count as negative.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer class="kaki">
+    <p>© <span id="tahun">2026</span> itungaja.id. Results here are estimates, not an official bill.</p>
+  </footer>
+</body>
+</html>
