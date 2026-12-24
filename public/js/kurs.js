@@ -7,10 +7,10 @@ const SUMBER = [
 export const KURS_MIN = 10;
 export const KURS_MAKS = 100_000;
 
-// Turns "units per USD" into rupiah per unit. Throws when a rate is missing or implausible.
+// Turns "units per USD" into whole rupiah per unit, rounded up. Throws when a rate is missing or implausible.
 export function keRupiah(rates, kode) {
   return Object.fromEntries(kode.map((k) => {
-    const kurs = Math.round((Number(rates.IDR) / Number(rates[k])) * 100) / 100;
+    const kurs = Math.ceil(Number(rates.IDR) / Number(rates[k]));
     if (!(kurs >= KURS_MIN && kurs <= KURS_MAKS)) throw new Error(`Bad rate for ${k}`);
     return [k, kurs];
   }));

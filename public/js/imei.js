@@ -21,7 +21,7 @@ const teks = {
     gagal: 'Could not get the rate. Enter it yourself, or reload the page.',
   },
 }[document.documentElement.lang];
-const rupiah = new Intl.NumberFormat(teks.lokal, { maximumFractionDigits: 2 });
+const rupiah = new Intl.NumberFormat(teks.lokal);
 let kursPasar = null;
 let memuat = true;
 
