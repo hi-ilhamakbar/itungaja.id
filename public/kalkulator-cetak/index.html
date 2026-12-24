@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalkulator Cetak Struk untuk Toko dan Pembukuan</title>
+  <meta name="description" content="Catat setiap hitungan ke pita struk, tambahkan diskon atau pajak, lalu cetak ke kertas 58 mm atau 80 mm sebagai bukti pembukuan.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://itungaja.id/kalkulator-cetak/">
+  <link rel="alternate" hreflang="id" href="https://itungaja.id/kalkulator-cetak/">
+  <link rel="alternate" hreflang="en" href="https://itungaja.id/en/printing-calculator/">
+  <link rel="alternate" hreflang="x-default" href="https://itungaja.id/kalkulator-cetak/">
+  <meta property="og:url" content="https://itungaja.id/kalkulator-cetak/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="itungaja">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:title" content="Kalkulator Cetak Struk untuk Toko dan Pembukuan">
+  <meta property="og:description" content="Catat setiap hitungan ke pita struk, tambahkan diskon atau pajak, lalu cetak ke kertas 58 mm atau 80 mm sebagai bukti pembukuan.">
+  <meta property="og:image" content="https://itungaja.id/og/kalkulator-cetak.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="itungaja: Kalkulator cetak struk.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/situs.js"></script>
+  <script type="module" src="/js/cetak.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Kalkulator cetak struk",
+      "url": "https://itungaja.id/kalkulator-cetak/",
+      "description": "Catat setiap hitungan ke pita struk, tambahkan diskon atau pajak, lalu cetak ke kertas 58 mm atau 80 mm sebagai bukti pembukuan.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "id",
+      "dateModified": "2026-12-24",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "IDR"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Beranda",
+          "item": "https://itungaja.id/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cetak struk",
+          "item": "https://itungaja.id/kalkulator-cetak/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="lompat" href="#isi">Langsung ke isi</a>
+  <p class="jam" role="timer">Waktu saat ini: <span class="jam-angka" id="jam-angka">--:--:--</span> <span id="jam-utc">(UTC)</span></p>
+  <header class="kepala">
+    <a href="/"><img src="/logo.svg" width="123" height="36" alt="itungaja, ke beranda"></a>
+    <nav class="cepat" aria-label="Menu cepat">
+      <a href="/kalkulator-ilmiah/">Ilmiah</a>
+      <a href="/kalkulator-kurs/">Kurs</a>
+      <a href="/pajak-imei/">Pajak IMEI</a>
+      <a href="/pindai-soal/">Pindai soal</a>
+    </nav>
+    <details class="menu" id="menu">
+      <summary>Menu</summary>
+      <nav aria-label="Semua menu">
+        <div>
+          <p>Kalkulator</p>
+          <a href="/kalkulator-saku/">Saku</a>
+          <a href="/kalkulator-ilmiah/">Ilmiah</a>
+          <a href="/kalkulator-grafik/">Grafik</a>
+          <a href="/kalkulator-program/">Program</a>
+          <a href="/kalkulator-cetak/" aria-current="page">Cetak struk</a>
+        </div>
+        <div>
+          <p>Uang</p>
+          <a href="/kalkulator-kurs/">Kurs</a>
+          <a href="/kalkulator-keuangan/">Keuangan</a>
+          <a href="/pajak-imei/">Pajak IMEI</a>
+        </div>
+        <div>
+          <p>Alat lain</p>
+          <a href="/pindai-soal/">Pindai soal</a>
+          <a href="/konversi-zona-waktu/">Zona waktu</a>
+          <a href="/#trik">Trik hitung</a>
+          <a href="/#tentang">Tentang</a>
+        </div>
+      </nav>
+    </details>
+    <a class="bahasa" href="/en/printing-calculator/" hreflang="en" lang="en" aria-label="EN, English version"><img src="/flag-en.svg" width="24" height="16" alt="">EN</a>
+  </header>
+  <main id="isi">
+    <section class="lembar">
+      <div class="tak-cetak">
+        <h1 class="judul">Kalkulator cetak struk</h1>
+        <p>Setiap hitungan tercatat di pita struk. Kalau sudah cocok, cetak sebagai bukti untuk pembukuan.</p>
+      </div>
+      <div class="hitung">
+        <form id="entri" class="tak-cetak" autocomplete="off">
+          <div class="isian"><label for="toko">Nama toko (boleh kosong)</label><input type="text" id="toko" name="toko" maxlength="60"></div>
+          <div class="isian"><label for="nama">Keterangan</label><input type="text" id="nama" name="nama" maxlength="60" placeholder="Kopi susu"></div>
+          <div class="isian"><label for="hitungan">Jumlah atau hitungan</label><input type="text" id="hitungan" name="hitungan" maxlength="60" required aria-describedby="hitungan-bantu hitungan-galat"><small id="hitungan-bantu">Misalnya 15.000 atau 3*15.000. Tulis 10% untuk diskon atau pajak dari total sementara.</small><small class="galat" id="hitungan-galat" role="alert" hidden></small></div>
+          <div class="deret">
+            <button class="tombol" type="submit" value="+">+ Tambah</button>
+            <button class="tombol kedua" type="submit" value="-">− Kurangi</button>
+          </div>
+          <fieldset class="isian">
+            <legend>Lebar kertas</legend>
+            <div class="pilih-baris">
+              <label class="pilihan"><input type="radio" name="lebar" value="58" checked> 58 mm</label>
+              <label class="pilihan"><input type="radio" name="lebar" value="80"> 80 mm</label>
+            </div>
+          </fieldset>
+          <div class="deret">
+            <button class="tombol" type="button" id="cetak" disabled>Cetak struk</button>
+            <button class="tombol kedua" type="button" id="batal" disabled>Hapus baris terakhir</button>
+            <button class="tombol kedua" type="button" id="baru" disabled>Struk baru</button>
+          </div>
+          <p class="catatan galat" id="gagal-simpan" role="alert" hidden>Struk ini tidak bisa disimpan di browser, jadi akan hilang kalau halaman ditutup.</p>
+        </form>
+        <div class="struk" id="struk">
+          <p class="nama-toko" id="struk-toko">itungaja.id</p>
+          <p id="struk-waktu"></p>
+          <table>
+            <tbody id="struk-baris"></tbody>
+            <tfoot>
+              <tr><th scope="row">Jumlah baris</th><td id="struk-jumlah">0</td></tr>
+              <tr class="total"><th scope="row">TOTAL</th><td id="struk-total" aria-live="polite">0</td></tr>
+            </tfoot>
+          </table>
+          <p>Dihitung di itungaja.id</p>
+        </div>
+      </div>
+    </section>
+    <div class="tak-cetak">
+    <section class="lembar kuning">
+      <h2>Yang sering ditanyakan</h2>
+      <div class="tanya">
+        <div><h3>Printer apa yang bisa dipakai?</h3>
+        <p>Printer struk 58 mm atau 80 mm yang sudah terpasang di komputer atau HP, dan printer biasa. Di jendela cetak, pilih printernya dan ukuran kertas yang sesuai.</p></div>
+        <div><h3>Bisa disimpan jadi PDF?</h3>
+        <p>Bisa. Tekan Cetak struk, lalu pilih Simpan sebagai PDF di jendela cetak.</p></div>
+        <div><h3>Di mana struknya disimpan?</h3>
+        <p>Hanya di browser ini, supaya tidak hilang saat halaman dimuat ulang. Struk baru menghapus yang lama, jadi cetak dulu kalau masih perlu.</p></div>
+        <div><h3>Apakah ini faktur pajak?</h3>
+        <p>Bukan. Ini catatan hitungan untuk pembukuan sendiri.</p></div>
+      </div>
+    </section>
+    </div>
+  </main>
+  <footer class="kaki">
+    <p>© <span id="tahun">2026</span> itungaja.id. Hasil hitungan di sini perkiraan, bukan tagihan resmi.</p>
+  </footer>
+</body>
+</html>

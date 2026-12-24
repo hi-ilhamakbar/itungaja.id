@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pocket Calculator Online for Quick Everyday Sums</title>
+  <meta name="description" content="A simple calculator with large keys for shopping and quick sums. Percent works for discounts and tax, right on your phone.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://itungaja.id/en/pocket-calculator/">
+  <link rel="alternate" hreflang="id" href="https://itungaja.id/kalkulator-saku/">
+  <link rel="alternate" hreflang="en" href="https://itungaja.id/en/pocket-calculator/">
+  <link rel="alternate" hreflang="x-default" href="https://itungaja.id/kalkulator-saku/">
+  <meta property="og:url" content="https://itungaja.id/en/pocket-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="itungaja">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta property="og:title" content="Pocket Calculator Online for Quick Everyday Sums">
+  <meta property="og:description" content="A simple calculator with large keys for shopping and quick sums. Percent works for discounts and tax, right on your phone.">
+  <meta property="og:image" content="https://itungaja.id/og/en-pocket-calculator.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="itungaja: Pocket calculator.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/situs.js"></script>
+  <script type="module" src="/js/kalkulator.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Pocket calculator",
+      "url": "https://itungaja.id/en/pocket-calculator/",
+      "description": "A simple calculator with large keys for shopping and quick sums. Percent works for discounts and tax, right on your phone.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "en",
+      "dateModified": "2026-12-24",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "IDR"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://itungaja.id/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Pocket",
+          "item": "https://itungaja.id/en/pocket-calculator/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="lompat" href="#isi">Skip to content</a>
+  <p class="jam" role="timer">Current time: <span class="jam-angka" id="jam-angka">--:--:--</span> <span id="jam-utc">(UTC)</span></p>
+  <header class="kepala">
+    <a href="/en/"><img src="/logo.svg" width="123" height="36" alt="itungaja, home"></a>
+    <nav class="cepat" aria-label="Quick menu">
+      <a href="/en/scientific-calculator/">Scientific</a>
+      <a href="/en/currency-converter/">Currency</a>
+      <a href="/en/imei-tax/">IMEI tax</a>
+      <a href="/en/maths-problem-scanner/">Scan a problem</a>
+    </nav>
+    <details class="menu" id="menu">
+      <summary>Menu</summary>
+      <nav aria-label="All tools">
+        <div>
+          <p>Calculators</p>
+          <a href="/en/pocket-calculator/" aria-current="page">Pocket</a>
+          <a href="/en/scientific-calculator/">Scientific</a>
+          <a href="/en/graphing-calculator/">Graphing</a>
+          <a href="/en/programmable-calculator/">Programmable</a>
+          <a href="/en/printing-calculator/">Printing</a>
+        </div>
+        <div>
+          <p>Money</p>
+          <a href="/en/currency-converter/">Currency</a>
+          <a href="/en/financial-calculator/">Financial</a>
+          <a href="/en/imei-tax/">IMEI tax</a>
+        </div>
+        <div>
+          <p>Other tools</p>
+          <a href="/en/maths-problem-scanner/">Scan a problem</a>
+          <a href="/en/time-zone-converter/">Time zones</a>
+          <a href="/en/#trik">Maths tricks</a>
+          <a href="/en/#about">About</a>
+        </div>
+      </nav>
+    </details>
+    <a class="bahasa" href="/kalkulator-saku/" hreflang="id" lang="id" aria-label="ID, versi bahasa Indonesia"><img src="/flag-id.svg" width="24" height="16" alt="">ID</a>
+  </header>
+  <main id="isi">
+    <section class="lembar">
+      <h1 class="judul">Pocket calculator</h1>
+      <p>For shopping and quick sums. Press the keys or just type.</p>
+      <div class="hitung">
+        <div class="kalku saku">
+          <div class="layar"><input type="text" id="layar" inputmode="none" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="500" aria-label="Expression"><output id="hasil" for="layar" aria-live="polite">0</output></div>
+          <div class="kunci angka">
+            <button type="button" data-a="bersih" class="op" aria-label="Clear">C</button>
+            <button type="button" data-a="hapus" class="op" aria-label="Delete">⌫</button>
+            <button type="button" data-k="%" class="op" aria-label="percent">%</button>
+            <button type="button" data-k="÷" class="op" aria-label="divided by">÷</button>
+            <button type="button" data-k="7">7</button>
+            <button type="button" data-k="8">8</button>
+            <button type="button" data-k="9">9</button>
+            <button type="button" data-k="×" class="op" aria-label="times">×</button>
+            <button type="button" data-k="4">4</button>
+            <button type="button" data-k="5">5</button>
+            <button type="button" data-k="6">6</button>
+            <button type="button" data-k="−" class="op" aria-label="minus">−</button>
+            <button type="button" data-k="1">1</button>
+            <button type="button" data-k="2">2</button>
+            <button type="button" data-k="3">3</button>
+            <button type="button" data-k="+" class="op" aria-label="plus">+</button>
+            <button type="button" data-k="0">0</button>
+            <button type="button" data-k="000">000</button>
+            <button type="button" data-k="." aria-label="decimal point">.</button>
+            <button type="button" data-a="sama" class="sama" aria-label="Equals">=</button>
+          </div>
+        </div>
+        <div class="panel-riwayat" hidden><h2 class="kecil">History</h2><ol id="riwayat"></ol></div>
+      </div>
+    </section>
+    <section class="lembar kuning">
+      <h2>How to use it</h2>
+      <div class="tanya">
+        <div><h3>Discounts and tax</h3>
+        <p>Type 200000 − 15% for the price after a discount, or 200000 + 11% to add VAT. The percentage is taken from the number before it.</p></div>
+        <div><h3>Carry on from a result</h3>
+        <p>After pressing =, press + − × or ÷ to continue. Press a line in the history to use that result again.</p></div>
+        <div><h3>Need more functions?</h3>
+        <p>Open the <a href="/en/scientific-calculator/">scientific calculator</a> for powers, roots, sin, cos and log.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer class="kaki">
+    <p>© <span id="tahun">2026</span> itungaja.id. Results here are estimates, not an official bill.</p>
+  </footer>
+</body>
+</html>

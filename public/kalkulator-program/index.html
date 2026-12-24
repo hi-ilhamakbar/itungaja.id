@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalkulator Program: Simpan Rumus dan Skrip BASIC</title>
+  <meta name="description" content="Tulis rumus atau skrip berulang dengan bahasa mirip BASIC, simpan di browser, lalu jalankan kapan saja dengan angka baru.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://itungaja.id/kalkulator-program/">
+  <link rel="alternate" hreflang="id" href="https://itungaja.id/kalkulator-program/">
+  <link rel="alternate" hreflang="en" href="https://itungaja.id/en/programmable-calculator/">
+  <link rel="alternate" hreflang="x-default" href="https://itungaja.id/kalkulator-program/">
+  <meta property="og:url" content="https://itungaja.id/kalkulator-program/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="itungaja">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:title" content="Kalkulator Program: Simpan Rumus dan Skrip BASIC">
+  <meta property="og:description" content="Tulis rumus atau skrip berulang dengan bahasa mirip BASIC, simpan di browser, lalu jalankan kapan saja dengan angka baru.">
+  <meta property="og:image" content="https://itungaja.id/og/kalkulator-program.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="itungaja: Kalkulator yang bisa diprogram.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/situs.js"></script>
+  <script type="module" src="/js/program-ui.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Kalkulator yang bisa diprogram",
+      "url": "https://itungaja.id/kalkulator-program/",
+      "description": "Tulis rumus atau skrip berulang dengan bahasa mirip BASIC, simpan di browser, lalu jalankan kapan saja dengan angka baru.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "id",
+      "dateModified": "2026-12-24",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "IDR"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Beranda",
+          "item": "https://itungaja.id/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Program",
+          "item": "https://itungaja.id/kalkulator-program/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="lompat" href="#isi">Langsung ke isi</a>
+  <p class="jam" role="timer">Waktu saat ini: <span class="jam-angka" id="jam-angka">--:--:--</span> <span id="jam-utc">(UTC)</span></p>
+  <header class="kepala">
+    <a href="/"><img src="/logo.svg" width="123" height="36" alt="itungaja, ke beranda"></a>
+    <nav class="cepat" aria-label="Menu cepat">
+      <a href="/kalkulator-ilmiah/">Ilmiah</a>
+      <a href="/kalkulator-kurs/">Kurs</a>
+      <a href="/pajak-imei/">Pajak IMEI</a>
+      <a href="/pindai-soal/">Pindai soal</a>
+    </nav>
+    <details class="menu" id="menu">
+      <summary>Menu</summary>
+      <nav aria-label="Semua menu">
+        <div>
+          <p>Kalkulator</p>
+          <a href="/kalkulator-saku/">Saku</a>
+          <a href="/kalkulator-ilmiah/">Ilmiah</a>
+          <a href="/kalkulator-grafik/">Grafik</a>
+          <a href="/kalkulator-program/" aria-current="page">Program</a>
+          <a href="/kalkulator-cetak/">Cetak struk</a>
+        </div>
+        <div>
+          <p>Uang</p>
+          <a href="/kalkulator-kurs/">Kurs</a>
+          <a href="/kalkulator-keuangan/">Keuangan</a>
+          <a href="/pajak-imei/">Pajak IMEI</a>
+        </div>
+        <div>
+          <p>Alat lain</p>
+          <a href="/pindai-soal/">Pindai soal</a>
+          <a href="/konversi-zona-waktu/">Zona waktu</a>
+          <a href="/#trik">Trik hitung</a>
+          <a href="/#tentang">Tentang</a>
+        </div>
+      </nav>
+    </details>
+    <a class="bahasa" href="/en/programmable-calculator/" hreflang="en" lang="en" aria-label="EN, English version"><img src="/flag-en.svg" width="24" height="16" alt="">EN</a>
+  </header>
+  <main id="isi">
+    <section class="lembar">
+      <h1 class="judul">Kalkulator program</h1>
+      <p>Tulis rumus sekali, simpan, lalu pakai berulang kali. Bahasanya mirip BASIC di kalkulator lama.</p>
+      <form id="form-program" class="hitung" autocomplete="off">
+        <div>
+          <div class="isian"><label for="contoh">Mulai dari contoh</label><select id="contoh" name="contoh"><option value="">Pilih contoh</option><option value="diskon">Diskon bertingkat</option><option value="tabungan">Tabungan per tahun</option><option value="prima">Bilangan prima</option></select></div>
+          <div class="isian"><label for="kode">Program</label><textarea id="kode" rows="13" maxlength="20000" spellcheck="false" autocapitalize="none" wrap="off"></textarea></div>
+          <div class="isian"><label for="nama">Nama program</label><input type="text" id="nama" maxlength="60" value="Diskon bertingkat"></div>
+          <div class="deret"><button class="tombol kedua" type="button" id="simpan">Simpan</button></div>
+          <div class="isian"><label for="tersimpan">Program tersimpan</label><select id="tersimpan" name="tersimpan"></select></div>
+          <div class="deret"><button class="tombol kedua" type="button" id="hapus" disabled>Hapus</button></div>
+          <p class="catatan" id="status" role="status"></p>
+        </div>
+        <div class="nota">
+          <div id="masukan"></div>
+          <div class="deret"><button class="tombol" type="submit">Jalankan</button></div>
+          <h2 class="kecil">Hasil</h2>
+          <pre id="keluaran" role="status" tabindex="0"></pre>
+        </div>
+      </form>
+    </section>
+    <section class="lembar putih">
+      <div class="baca"><h2>Daftar perintah</h2></div>
+      <div class="contoh kiri" tabindex="0" role="region" aria-label="Daftar perintah">
+        <table>
+          <thead><tr><th scope="col">Perintah</th><th scope="col">Gunanya</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>INPUT a "Harga"</code></th><td>Meminta angka sebelum program jalan</td></tr>
+            <tr><th scope="row"><code>b = a * 1.11</code></th><td>Menghitung dan menyimpan ke nama b</td></tr>
+            <tr><th scope="row"><code>PRINT "Total", b</code></th><td>Menampilkan teks dan angka</td></tr>
+            <tr><th scope="row"><code>IF b &gt; 100 THEN … ELSE … END IF</code></th><td>Memilih langkah menurut syarat</td></tr>
+            <tr><th scope="row"><code>FOR i = 1 TO 10 STEP 2 … NEXT</code></th><td>Mengulang dengan hitungan</td></tr>
+            <tr><th scope="row"><code>WHILE b &gt; 1 … WEND</code></th><td>Mengulang selama syaratnya benar</td></tr>
+            <tr><th scope="row"><code>END</code></th><td>Berhenti</td></tr>
+            <tr><th scope="row"><code>REM</code></th><td>Catatan yang tidak dijalankan</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="lembar kuning">
+      <h2>Yang perlu diketahui</h2>
+      <div class="tanya">
+        <div><h3>Titik atau koma?</h3>
+        <p>Di dalam program, desimal ditulis dengan titik (1.5), dan ribuan tidak dipisah. Di kotak isian, tulis angka seperti biasa.</p></div>
+        <div><h3>Fungsi apa yang bisa dipakai?</h3>
+        <p>Semua fungsi <a href="/kalkulator-ilmiah/">kalkulator ilmiah</a>, seperti sqrt(x), round(x, 2), dan log(x). Sudut memakai radian.</p></div>
+        <div><h3>Di mana programnya disimpan?</h3>
+        <p>Hanya di browser ini. Program akan hilang kalau data browser dihapus, jadi salin yang penting ke tempat lain.</p></div>
+        <div><h3>Bagaimana kalau perulangannya tidak berhenti?</h3>
+        <p>Program dihentikan otomatis setelah 300.000 langkah, dan baris yang bermasalah disebutkan.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer class="kaki">
+    <p>© <span id="tahun">2026</span> itungaja.id. Hasil hitungan di sini perkiraan, bukan tagihan resmi.</p>
+  </footer>
+</body>
+</html>

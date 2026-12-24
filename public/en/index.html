@@ -5,10 +5,10 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>itungaja: Formulas, Maths Tricks and Online Calculators</title>
-  <meta name="description" content="Free formulas, maths tricks and calculators for everyday sums. Every result is explained step by step, with no account needed.">
+  <meta name="description" content="Scientific, financial, currency, graphing and IMEI tax calculators and more. Free, no account needed, with steps you can check.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://itungaja.id/en/">
-  <link rel="alternate" hreflang="en" href="https://itungaja.id/">
+  <link rel="alternate" hreflang="id" href="https://itungaja.id/">
   <link rel="alternate" hreflang="en" href="https://itungaja.id/en/">
   <link rel="alternate" hreflang="x-default" href="https://itungaja.id/">
   <meta property="og:url" content="https://itungaja.id/en/">
@@ -17,11 +17,11 @@
   <meta property="og:locale" content="en_GB">
   <meta property="og:locale:alternate" content="id_ID">
   <meta property="og:title" content="itungaja: Formulas, Maths Tricks and Online Calculators">
-  <meta property="og:description" content="Free formulas, maths tricks and calculators for everyday sums. Every result is explained step by step, with no account needed.">
+  <meta property="og:description" content="Scientific, financial, currency, graphing and IMEI tax calculators and more. Free, no account needed, with steps you can check.">
   <meta property="og:image" content="https://itungaja.id/og/en-home.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="itungaja: do the maths before you buy.">
+  <meta property="og:image:alt" content="itungaja: Do the maths before you buy.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -45,8 +45,8 @@
       "@type": "WebSite",
       "name": "itungaja",
       "alternateName": "itungaja.id",
-      "url": "https://itungaja.id/",
-      "inLanguage": ["id", "en"],
+      "url": "https://itungaja.id/en/",
+      "inLanguage": "en",
       "publisher": {
         "@id": "https://itungaja.id/#organisasi"
       }
@@ -60,12 +60,38 @@
   <p class="jam" role="timer">Current time: <span class="jam-angka" id="jam-angka">--:--:--</span> <span id="jam-utc">(UTC)</span></p>
   <header class="kepala">
     <a href="/en/"><img src="/logo.svg" width="123" height="36" alt="itungaja, home"></a>
-    <nav aria-label="Main menu">
-      <a href="/en/#about">About</a>
+    <nav class="cepat" aria-label="Quick menu">
+      <a href="/en/scientific-calculator/">Scientific</a>
+      <a href="/en/currency-converter/">Currency</a>
       <a href="/en/imei-tax/">IMEI tax</a>
-      <a href="/en/time-zone-converter/">Time zones</a>
-      <a href="/en/#trik">Maths tricks</a>
+      <a href="/en/maths-problem-scanner/">Scan a problem</a>
     </nav>
+    <details class="menu" id="menu">
+      <summary>Menu</summary>
+      <nav aria-label="All tools">
+        <div>
+          <p>Calculators</p>
+          <a href="/en/pocket-calculator/">Pocket</a>
+          <a href="/en/scientific-calculator/">Scientific</a>
+          <a href="/en/graphing-calculator/">Graphing</a>
+          <a href="/en/programmable-calculator/">Programmable</a>
+          <a href="/en/printing-calculator/">Printing</a>
+        </div>
+        <div>
+          <p>Money</p>
+          <a href="/en/currency-converter/">Currency</a>
+          <a href="/en/financial-calculator/">Financial</a>
+          <a href="/en/imei-tax/">IMEI tax</a>
+        </div>
+        <div>
+          <p>Other tools</p>
+          <a href="/en/maths-problem-scanner/">Scan a problem</a>
+          <a href="/en/time-zone-converter/">Time zones</a>
+          <a href="/en/#trik">Maths tricks</a>
+          <a href="/en/#about">About</a>
+        </div>
+      </nav>
+    </details>
     <a class="bahasa" href="/" hreflang="id" lang="id" aria-label="ID, versi bahasa Indonesia"><img src="/flag-id.svg" width="24" height="16" alt="">ID</a>
   </header>
   <main id="isi">
@@ -73,7 +99,7 @@
       <div>
         <h1>Do the maths before you buy.</h1>
         <p>Formulas, tricks and calculators for everyday sums, with every step shown. You can see where each number comes from.</p>
-        <a class="tombol" href="#formulas">See the formulas</a>
+        <a class="tombol" href="#formulas">Choose a calculator</a>
       </div>
       <div class="nota">
         <table class="susun">
@@ -94,26 +120,38 @@
       <div><h3>What is itungaja?</h3>
       <p>A collection of formulas, tricks and calculators for everyday sums. Every result comes with its steps, so you can check it yourself.</p></div>
       <div><h3>How do I use it?</h3>
-      <p>Pick a formula from the list below and enter your numbers. The result appears straight away, with no button to press.</p></div>
+      <p>Pick a calculator from the list below or the menu above, then enter your numbers. On most pages the result appears straight away.</p></div>
       <div><h3>Do I need to sign up or pay?</h3>
       <p>No. Every formula and calculator here is free and works without an account.</p></div>
       <div><h3>Are my numbers stored?</h3>
-      <p>No. Every sum runs in your browser, and the numbers you enter are not sent anywhere.</p></div>
+      <p>Nothing is sent anywhere. Every sum runs in your browser. Receipts and programs you save stay in that browser only.</p></div>
       </div>
     </section>
 
     <section class="lembar putih rumus" id="formulas">
       <h2>What do you need to work out?</h2>
       <div>
-        <a class="rumus-link" href="/en/imei-tax/">
-          <h3>IMEI tax on a phone from abroad</h3>
-          <p>The import duty and VAT you pay so a phone bought abroad gets a signal in Indonesia.</p>
-        </a>
-        <a class="rumus-link" href="/en/time-zone-converter/">
-          <h3>Time zone converter</h3>
-          <p>Compare the time in several cities or airports at once, up to 10 places anywhere in the world.</p>
-        </a>
-        <p>New formulas will appear here.</p>
+        <!-- daftar -->
+        <h3 class="grup">Calculators</h3>
+        <ul class="daftar-alat">
+          <li><a href="/en/pocket-calculator/"><strong>Pocket calculator</strong>Large keys for shopping and quick sums.</a></li>
+          <li><a href="/en/scientific-calculator/"><strong>Scientific calculator</strong>Trig, logs, powers, permutations and combinations.</a></li>
+          <li><a href="/en/graphing-calculator/"><strong>Graphing calculator</strong>Plot functions and find roots, turning points and integrals.</a></li>
+          <li><a href="/en/programmable-calculator/"><strong>Programmable calculator</strong>Save a formula or script and run it with new numbers.</a></li>
+          <li><a href="/en/printing-calculator/"><strong>Printing calculator</strong>Record each sum and print it on receipt paper.</a></li>
+        </ul>
+        <h3 class="grup">Money</h3>
+        <ul class="daftar-alat">
+          <li><a href="/en/currency-converter/"><strong>Currency converter</strong>Compare up to 10 currencies at the latest rates.</a></li>
+          <li><a href="/en/financial-calculator/"><strong>Financial calculator</strong>Loans, interest, investing, cash flow and projections.</a></li>
+          <li><a href="/en/imei-tax/"><strong>IMEI tax calculator</strong>Import duty and VAT on a phone bought abroad.</a></li>
+        </ul>
+        <h3 class="grup">Other tools</h3>
+        <ul class="daftar-alat">
+          <li><a href="/en/maths-problem-scanner/"><strong>Scan it, see the steps</strong>Photograph a sum and see the answer with its steps.</a></li>
+          <li><a href="/en/time-zone-converter/"><strong>Time zone converter</strong>Compare the time in up to 10 cities or airports.</a></li>
+        </ul>
+        <!-- /daftar -->
       </div>
     </section>
 

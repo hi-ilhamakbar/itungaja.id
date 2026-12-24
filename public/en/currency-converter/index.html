@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://api.coinbase.com https://open.er-api.com; form-action 'self'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Currency Converter with Live World Exchange Rates</title>
+  <meta name="description" content="Compare up to 10 currencies at once from more than 150 worldwide, at the latest market rates. Rupiah, dollar, ringgit, euro, yen and more.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://itungaja.id/en/currency-converter/">
+  <link rel="alternate" hreflang="id" href="https://itungaja.id/kalkulator-kurs/">
+  <link rel="alternate" hreflang="en" href="https://itungaja.id/en/currency-converter/">
+  <link rel="alternate" hreflang="x-default" href="https://itungaja.id/kalkulator-kurs/">
+  <meta property="og:url" content="https://itungaja.id/en/currency-converter/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="itungaja">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta property="og:title" content="Currency Converter with Live World Exchange Rates">
+  <meta property="og:description" content="Compare up to 10 currencies at once from more than 150 worldwide, at the latest market rates. Rupiah, dollar, ringgit, euro, yen and more.">
+  <meta property="og:image" content="https://itungaja.id/og/en-currency-converter.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="itungaja: Currency converter.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/situs.js"></script>
+  <script type="module" src="/js/kurs-dunia.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Currency converter",
+      "url": "https://itungaja.id/en/currency-converter/",
+      "description": "Compare up to 10 currencies at once from more than 150 worldwide, at the latest market rates. Rupiah, dollar, ringgit, euro, yen and more.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "en",
+      "dateModified": "2026-12-24",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "IDR"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://itungaja.id/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Currency",
+          "item": "https://itungaja.id/en/currency-converter/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="lompat" href="#isi">Skip to content</a>
+  <p class="jam" role="timer">Current time: <span class="jam-angka" id="jam-angka">--:--:--</span> <span id="jam-utc">(UTC)</span></p>
+  <header class="kepala">
+    <a href="/en/"><img src="/logo.svg" width="123" height="36" alt="itungaja, home"></a>
+    <nav class="cepat" aria-label="Quick menu">
+      <a href="/en/scientific-calculator/">Scientific</a>
+      <a href="/en/currency-converter/" aria-current="page">Currency</a>
+      <a href="/en/imei-tax/">IMEI tax</a>
+      <a href="/en/maths-problem-scanner/">Scan a problem</a>
+    </nav>
+    <details class="menu" id="menu">
+      <summary>Menu</summary>
+      <nav aria-label="All tools">
+        <div>
+          <p>Calculators</p>
+          <a href="/en/pocket-calculator/">Pocket</a>
+          <a href="/en/scientific-calculator/">Scientific</a>
+          <a href="/en/graphing-calculator/">Graphing</a>
+          <a href="/en/programmable-calculator/">Programmable</a>
+          <a href="/en/printing-calculator/">Printing</a>
+        </div>
+        <div>
+          <p>Money</p>
+          <a href="/en/currency-converter/" aria-current="page">Currency</a>
+          <a href="/en/financial-calculator/">Financial</a>
+          <a href="/en/imei-tax/">IMEI tax</a>
+        </div>
+        <div>
+          <p>Other tools</p>
+          <a href="/en/maths-problem-scanner/">Scan a problem</a>
+          <a href="/en/time-zone-converter/">Time zones</a>
+          <a href="/en/#trik">Maths tricks</a>
+          <a href="/en/#about">About</a>
+        </div>
+      </nav>
+    </details>
+    <a class="bahasa" href="/kalkulator-kurs/" hreflang="id" lang="id" aria-label="ID, versi bahasa Indonesia"><img src="/flag-id.svg" width="24" height="16" alt="">ID</a>
+  </header>
+  <main id="isi">
+    <section class="lembar">
+      <h1 class="judul">World currency converter</h1>
+      <p>Enter an amount and every other currency updates at once. Tap a code to change the currency.</p>
+      <noscript><p class="catatan">This calculator needs JavaScript.</p></noscript>
+      <div class="hitung kurs">
+        <div>
+          <p class="label-utama">You convert</p>
+          <div id="utama"></div>
+          <p class="catatan" id="kurs-status" role="status">Getting the latest rates…</p>
+          <p class="catatan">Sources: <a href="https://www.coinbase.com/" rel="noopener">Coinbase</a> and <a href="https://www.exchangerate-api.com" rel="noopener">Rates By Exchange Rate API</a>.</p>
+        </div>
+        <div>
+          <p class="label-utama">You get</p>
+          <ul id="daftar" aria-label="Converted amounts"></ul>
+          <button class="tombol kedua" type="button" id="tambah" disabled>+ Add another currency</button>
+          <p class="catatan" id="jumlah-status" role="status"></p>
+        </div>
+      </div>
+      <dialog id="pilih-mata" aria-labelledby="judul-pilih">
+        <div class="kepala-dialog">
+          <h2 class="kecil" id="judul-pilih">Choose a currency</h2>
+          <button type="button" id="tutup" aria-label="Close">×</button>
+        </div>
+        <div class="isian">
+          <label for="cari">Search by code, name or country</label>
+          <input type="text" id="cari" maxlength="60" spellcheck="false" autocomplete="off" autocapitalize="off" enterkeyhint="search">
+        </div>
+        <p id="cari-kosong" role="status"></p>
+        <ul class="hasil-cari" id="hasil-cari"></ul>
+      </dialog>
+      <template id="pola-mata">
+        <div class="kartu">
+          <button class="kode" type="button"><span></span></button>
+          <div class="nilai">
+            <input type="text" inputmode="decimal" maxlength="60" autocomplete="off">
+            <small class="rasio"></small>
+            <small class="galat" role="alert" hidden></small>
+          </div>
+          <button class="silang" type="button">×</button>
+        </div>
+      </template>
+    </section>
+    <section class="lembar kuning">
+      <h2>Common questions</h2>
+      <div class="tanya">
+        <div><h3>Why is my bank or money changer different?</h3>
+        <p>This is the mid-market rate. Banks and money changers add a margin, so you usually get a little less when selling and pay a little more when buying.</p></div>
+        <div><h3>How fresh are the rates?</h3>
+        <p>Main rates load when you open the page and again every minute. A few rarely traded currencies update once a day, and that is noted under the amount.</p></div>
+        <div><h3>Which rate applies to IMEI tax?</h3>
+        <p>Indonesian customs uses a weekly tax rate. Use the <a href="/en/imei-tax/">IMEI tax calculator</a>.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer class="kaki">
+    <p>© <span id="tahun">2026</span> itungaja.id. Results here are estimates, not an official bill.</p>
+  </footer>
+</body>
+</html>
