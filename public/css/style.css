@@ -13,7 +13,8 @@
   --pink: #f8c3cd;
   --kuning: #ffe07a;
   --putih: #fff;
-  --tepi: clamp(1.25rem, 5vw, 4.5rem);
+  /* Bands stay full width; content stops growing at 84rem on large screens. */
+  --tepi: max(clamp(1.25rem, 5vw, 4.5rem), (100vw - 84rem) / 2);
 }
 
 * { box-sizing: border-box; }
@@ -47,6 +48,7 @@ p, ul, ol { margin: 0; max-width: 62ch; }
   background: var(--putih);
   border-bottom: 2px solid;
 }
+.kepala > a:not(.bahasa) { padding: .5rem 0; }
 .kepala img { display: block; width: auto; height: 2.25rem; }
 .kepala nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-left: auto; }
 .bahasa { display: flex; align-items: center; gap: .5rem; padding: .6rem 0; font-weight: 600; text-decoration: none; }
@@ -128,13 +130,13 @@ legend, .isian > label:not(.pilihan) { display: block; padding: 0; margin-bottom
   font: 600 1.5rem/1.2 Archivo, Arial, sans-serif;
   font-variant-numeric: tabular-nums;
 }
-.isian select { font-size: 1.1875rem; }
+.isian select[name] { font-size: 1.1875rem; }
 .isian input[aria-invalid="true"] { border-color: var(--merah); }
 .isian :is(input, select):focus-visible { outline-color: var(--tinta); }
 .isian small { display: block; margin-top: .4rem; font-size: .9375rem; line-height: 1.45; }
 .isian .galat { color: #8c0a22; font-weight: 700; }
 .isian[hidden], .isian [hidden] { display: none; }
-.pilihan { display: flex; gap: .7rem; align-items: flex-start; padding: .5rem 0; cursor: pointer; line-height: 1.4; }
+.pilihan { display: flex; gap: .7rem; align-items: flex-start; padding: .65rem 0; cursor: pointer; line-height: 1.4; }
 .pilihan input { flex: none; width: 1.25rem; height: 1.25rem; margin: .1rem 0 0; accent-color: var(--tinta); }
 
 .zona-alat { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 5vw, 5rem); margin-top: 3rem; }
@@ -149,7 +151,7 @@ legend, .isian > label:not(.pilihan) { display: block; padding: 0; margin-bottom
 .daftar h3 { font-size: clamp(1.4rem, 2.6vw, 2rem); font-stretch: 85%; }
 .daftar .rincian, .daftar .tanggal { font-size: .9375rem; }
 .daftar .waktu p:first-child { display: flex; align-items: center; gap: .4rem; font-size: 1.75rem; font-weight: 700; line-height: 1.2; }
-.daftar select { padding: .3rem .4rem; border: 2px solid; border-radius: 0; background: var(--putih); color: inherit; font: inherit; font-variant-numeric: tabular-nums; cursor: pointer; }
+.daftar select { padding: .45rem .4rem; border: 2px solid; border-radius: 0; background: var(--putih); color: inherit; font: inherit; font-variant-numeric: tabular-nums; cursor: pointer; }
 .daftar .utc { margin-left: .5rem; color: var(--merah); font-size: 1.25rem; white-space: nowrap; }
 .daftar .waktu { min-width: 21rem; }
 .daftar .tanggal { margin-top: .35rem; }
@@ -185,5 +187,12 @@ legend, .isian > label:not(.pilihan) { display: block; padding: 0; margin-bottom
 }
 @media (max-width: 26rem) {
   .kepala img { height: 1.8rem; }
+}
+@media (max-width: 22rem) {
+  .kepala nav { display: grid; grid-template-columns: 1fr 1fr; }
+  .nota { padding-inline: 1rem; }
+  .susun th { padding-right: .5rem; }
+  .susun td { font-size: 1.125rem; }
+  .susun .total td { font-size: 1.45rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
