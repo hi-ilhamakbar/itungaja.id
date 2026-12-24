@@ -29,6 +29,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/tahun.js"></script>
   <script type="module" src="/js/imei.js"></script>
   <script type="application/ld+json">
 {
@@ -77,9 +78,10 @@
     <nav aria-label="Main menu">
       <a href="/en/#about">About</a>
       <a href="/en/imei-tax/" aria-current="page">IMEI tax</a>
+      <a href="/en/time-zone-converter/">Time zones</a>
       <a href="/en/#trik">Maths tricks</a>
-      <a href="/pajak-imei/" hreflang="id" lang="id" aria-label="ID, versi bahasa Indonesia">ID</a>
     </nav>
+    <a class="bahasa" href="/pajak-imei/" hreflang="id" lang="id" aria-label="ID, versi bahasa Indonesia"><img src="/flag-id.svg" width="24" height="16" alt="">ID</a>
   </header>
   <main id="isi">
     <section class="lembar">
@@ -196,13 +198,12 @@
       <div><h3>Why do some examples include 10% or 20% income tax?</h3>
       <p>Those follow the old rules: 10% income tax (PPh) with a tax number (NPWP) and 20% without one. Since 6 June 2025 it is no longer charged on passengers' personal goods.</p></div>
       <div><h3>Where do these rules come from?</h3>
-      <p>Regulation PMK 34/2025 on goods carried by passengers. This page was last updated on <time datetime="2026-12-24">24 December 2026</time>. For exact figures, call the customs helpline Bravo Bea Cukai on <a href="tel:1500225">1500225</a> or visit <a href="https://www.beacukai.go.id/" rel="noopener">beacukai.go.id</a>.</p></div>
+      <p><a href="https://jdih.kemenkeu.go.id/dok/pmk-34-tahun-2025" rel="noopener">Regulation PMK 34/2025</a> on goods carried by passengers. This page was last updated on <time datetime="2026-12-24">24 December 2026</time>. For exact figures, call the customs helpline Bravo Bea Cukai on <a href="tel:1500225">1500225</a> or visit <a href="https://www.beacukai.go.id/" rel="noopener">beacukai.go.id</a>.</p></div>
       </div>
     </section>
   </main>
   <footer class="kaki">
-    <p>itungaja.id. Results here are estimates, not an official bill.</p>
-    <p><a href="/en/imei-tax/">IMEI tax calculator</a></p>
+    <p>© <span id="tahun">2026</span> itungaja.id. Results here are estimates, not an official bill.</p>
   </footer>
 </body>
 </html>

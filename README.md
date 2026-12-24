@@ -23,6 +23,10 @@ Setelah domain aktif, daftarkan `https://itungaja.id/sitemap.xml` di Google Sear
 1. Salin `public/pajak-imei/` dan versi Inggrisnya `public/en/imei-tax/` ke folder baru, lalu ganti judul, deskripsi, canonical, `hreflang`, `og:url`, dan JSON-LD.
 2. Tambahkan tautannya di menu semua halaman, daftar di beranda, dan `public/sitemap.xml`.
 
+## Data zona waktu
+
+Kota dan bandara ada di `public/data/`. Untuk memperbaruinya, jalankan `pip install airportsdata geonamescache`, lalu `python3 scripts/buat-data-lokasi.py`. Aturan zona waktunya sendiri memakai data bawaan browser.
+
 ## Tarif pajak IMEI
 
 Tarif ada di `public/js/hitung-imei.js` dan mengikuti PMK 34/2025. Kurs diambil browser pengunjung dari Coinbase, dengan ExchangeRate-API sebagai cadangan (`public/js/kurs.js`). Kalau sumbernya diganti, ubah juga `connect-src` di `public/.htaccess` dan kedua halaman kalkulator.
