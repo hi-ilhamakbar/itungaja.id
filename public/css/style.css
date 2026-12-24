@@ -48,7 +48,9 @@ p, ul, ol { margin: 0; max-width: 62ch; }
   border-bottom: 2px solid;
 }
 .kepala img { display: block; width: auto; height: 2.25rem; }
-.kepala nav { display: flex; gap: 1.5rem; }
+.kepala nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-left: auto; }
+.bahasa { display: flex; align-items: center; gap: .5rem; padding: .6rem 0; font-weight: 600; text-decoration: none; }
+.kepala .bahasa img { height: 1rem; outline: 1px solid var(--tinta); }
 .kepala nav a { padding: .6rem 0; font-weight: 600; text-decoration: none; }
 .kepala nav a:hover, .kepala nav a[aria-current] { text-decoration: underline; text-decoration-thickness: .14em; }
 
@@ -63,6 +65,7 @@ p, ul, ol { margin: 0; max-width: 62ch; }
   align-items: center;
 }
 .pembuka h1 + p { margin-top: 1.5rem; max-width: 44ch; font-size: 1.1875rem; }
+button.tombol { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
 .tombol {
   display: inline-block;
   margin-top: 2rem;
@@ -102,6 +105,7 @@ p, ul, ol { margin: 0; max-width: 62ch; }
 .rumus-link h3 { font-size: clamp(1.5rem, 3vw, 2.25rem); font-stretch: 85%; text-decoration: underline; text-decoration-thickness: .08em; }
 .rumus-link:hover h3 { color: var(--merah); }
 .rumus-link p { margin-top: .5rem; }
+.rumus-link + .rumus-link { border-top: 0; }
 .rumus-link + p { margin-top: 1.25rem; }
 
 .trik { padding: 2rem 0; border-top: 2px solid; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 6vw, 6rem); }
@@ -133,6 +137,25 @@ legend, .isian > label:not(.pilihan) { display: block; padding: 0; margin-bottom
 .pilihan { display: flex; gap: .7rem; align-items: flex-start; padding: .5rem 0; cursor: pointer; line-height: 1.4; }
 .pilihan input { flex: none; width: 1.25rem; height: 1.25rem; margin: .1rem 0 0; accent-color: var(--tinta); }
 
+.zona-alat { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 5vw, 5rem); margin-top: 3rem; }
+.zona-alat .isian { margin-top: 0; }
+.hasil-cari { max-width: none; padding: 0; list-style: none; background: var(--putih); }
+.hasil-cari:not(:empty) { border: 2px solid; border-top: 0; }
+.hasil-cari button { width: 100%; padding: .65rem .9rem; border: 0; background: none; color: inherit; font: inherit; line-height: 1.35; text-align: left; cursor: pointer; }
+.hasil-cari button:is(:hover, :focus-visible) { background: var(--kuning); outline-offset: -3px; }
+.daftar { max-width: none; margin-top: 2rem; padding-block: 0; list-style: none; }
+.daftar li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: .5rem clamp(1rem, 3vw, 2.5rem); align-items: center; padding: 1.25rem 0; }
+.daftar li + li { border-top: 2px solid; }
+.daftar h3 { font-size: clamp(1.4rem, 2.6vw, 2rem); font-stretch: 85%; }
+.daftar .rincian, .daftar .tanggal { font-size: .9375rem; }
+.daftar .waktu p:first-child { display: flex; align-items: center; gap: .4rem; font-size: 1.75rem; font-weight: 700; line-height: 1.2; }
+.daftar select { padding: .3rem .4rem; border: 2px solid; border-radius: 0; background: var(--putih); color: inherit; font: inherit; font-variant-numeric: tabular-nums; cursor: pointer; }
+.daftar .utc { margin-left: .5rem; color: var(--merah); font-size: 1.25rem; white-space: nowrap; }
+.daftar .waktu { min-width: 21rem; }
+.daftar .tanggal { margin-top: .35rem; }
+.daftar button { width: 2.75rem; height: 2.75rem; border: 0; background: none; color: inherit; font: 700 1.75rem/1 Archivo, Arial, sans-serif; cursor: pointer; }
+.daftar button:hover { color: var(--merah); }
+
 .baca > * + * { margin-top: 1rem; }
 .baca > h2 + * { margin-top: 1.5rem; }
 .baca > h3 { margin-top: 2rem; }
@@ -151,11 +174,16 @@ legend, .isian > label:not(.pilihan) { display: block; padding: 0; margin-bottom
 .kaki :focus-visible { outline-color: var(--kuning); }
 
 @media (max-width: 56rem) {
-  .pembuka, .rumus, .trik, .hitung, .dua, .tanya { grid-template-columns: minmax(0, 1fr); }
+  .pembuka, .rumus, .trik, .hitung, .dua, .tanya, .zona-alat { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 44rem) {
+  .kepala nav { order: 1; width: 100%; justify-content: space-between; gap: 0 .75rem; font-size: .9375rem; }
+  .daftar li { grid-template-columns: minmax(0, 1fr) auto; }
+  .daftar .waktu { grid-row: 2; grid-column: 1 / -1; min-width: 0; }
+  .daftar .waktu p:first-child { flex-wrap: wrap; font-size: 1.4rem; }
+  .daftar .utc { margin-left: .25rem; font-size: 1.0625rem; }
 }
 @media (max-width: 26rem) {
-  .kepala { gap: .25rem 1rem; }
   .kepala img { height: 1.8rem; }
-  .kepala nav { gap: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

@@ -28,4 +28,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://itungaja.id/en/imei-tax/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://itungaja.id/pajak-imei/"/>
   </url>
+  <url>
+    <loc>https://itungaja.id/konversi-zona-waktu/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="id" href="https://itungaja.id/konversi-zona-waktu/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://itungaja.id/en/time-zone-converter/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://itungaja.id/konversi-zona-waktu/"/>
+  </url>
+  <url>
+    <loc>https://itungaja.id/en/time-zone-converter/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="id" href="https://itungaja.id/konversi-zona-waktu/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://itungaja.id/en/time-zone-converter/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://itungaja.id/konversi-zona-waktu/"/>
+  </url>
 </urlset>

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Konversi Zona Waktu Dunia: Kota dan Kode Bandara</title>
+  <meta name="description" content="Ubah jam antar kota dan bandara di seluruh dunia. Cari nama kota atau kode IATA, bandingkan sampai 10 lokasi, format 12 atau 24 jam, lengkap dengan UTC.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://itungaja.id/konversi-zona-waktu/">
+  <link rel="alternate" hreflang="id" href="https://itungaja.id/konversi-zona-waktu/">
+  <link rel="alternate" hreflang="en" href="https://itungaja.id/en/time-zone-converter/">
+  <link rel="alternate" hreflang="x-default" href="https://itungaja.id/konversi-zona-waktu/">
+  <meta property="og:url" content="https://itungaja.id/konversi-zona-waktu/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="itungaja">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:title" content="Konversi Zona Waktu Dunia: Kota dan Kode Bandara">
+  <meta property="og:description" content="Ubah jam antar kota dan bandara di seluruh dunia. Cari nama kota atau kode IATA, bandingkan sampai 10 lokasi, format 12 atau 24 jam, lengkap dengan UTC.">
+  <meta property="og:image" content="https://itungaja.id/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="itungaja: itung aja dulu, baru beli.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/tahun.js"></script>
+  <script type="module" src="/js/zona.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Konversi Zona Waktu",
+      "url": "https://itungaja.id/konversi-zona-waktu/",
+      "description": "Ubah jam antar kota dan bandara di seluruh dunia. Cari nama kota atau kode IATA, bandingkan sampai 10 lokasi, format 12 atau 24 jam, lengkap dengan UTC.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "id",
+      "dateModified": "2026-12-24",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "IDR"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Beranda",
+          "item": "https://itungaja.id/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Zona waktu",
+          "item": "https://itungaja.id/konversi-zona-waktu/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="lompat" href="#isi">Langsung ke isi</a>
+  <header class="kepala">
+    <a href="/"><img src="/logo.svg" width="142" height="36" alt="itungaja, ke beranda"></a>
+    <nav aria-label="Menu utama">
+      <a href="/#tentang">Tentang</a>
+      <a href="/pajak-imei/">Pajak IMEI</a>
+      <a href="/konversi-zona-waktu/" aria-current="page">Zona waktu</a>
+      <a href="/#trik">Trik hitung</a>
+    </nav>
+    <a class="bahasa" href="/en/time-zone-converter/" hreflang="en" lang="en" aria-label="EN, English version"><img src="/flag-en.svg" width="24" height="16" alt="">EN</a>
+  </header>
+  <main id="isi">
+    <section class="lembar">
+      <h1 class="judul">Konversi zona waktu</h1>
+      <p>Tambahkan kota atau bandara, lalu ubah jam di salah satunya. Jam di lokasi lain ikut menyesuaikan.</p>
+      <form id="zona" autocomplete="off">
+        <div class="zona-alat">
+          <div class="isian">
+            <label for="cari">Tambah kota atau bandara</label>
+            <input type="text" id="cari" name="cari" maxlength="60" spellcheck="false" autocapitalize="off" enterkeyhint="search" aria-describedby="cari-bantu zona-status">
+            <ul class="hasil-cari" id="hasil-cari"></ul>
+            <small id="zona-status" role="status"></small>
+            <small id="cari-bantu">Ketik nama kota, nama bandara, atau kode IATA, misalnya Surabaya, Heathrow, atau CGK.</small>
+          </div>
+          <fieldset class="isian">
+            <legend>Format jam</legend>
+            <label class="pilihan"><input type="radio" name="format" value="24" checked> 24 jam</label>
+            <label class="pilihan"><input type="radio" name="format" value="12"> 12 jam (AM/PM)</label>
+          </fieldset>
+        </div>
+        <noscript><p class="catatan">Konversi ini butuh JavaScript.</p></noscript>
+        <ul class="nota daftar" id="daftar" aria-label="Daftar lokasi"></ul>
+        <button class="tombol" type="button" id="sekarang">Pakai jam sekarang</button>
+      </form>
+      <template id="pola-lokasi">
+        <li>
+          <div>
+            <h3></h3>
+            <p class="rincian"></p>
+          </div>
+          <div class="waktu">
+            <p><select></select><span aria-hidden="true">:</span><select></select> <strong class="utc"></strong></p>
+            <p class="tanggal"></p>
+          </div>
+          <button type="button">×</button>
+        </li>
+      </template>
+    </section>
+
+    <section class="lembar kuning">
+      <h2>Yang sering ditanyakan</h2>
+      <div class="tanya">
+      <div><h3>Apa arti UTC+7?</h3>
+      <p>UTC adalah patokan waktu dunia. UTC+7 berarti jamnya 7 jam lebih cepat dari UTC, seperti di Jakarta. UTC−5 berarti 5 jam lebih lambat.</p></div>
+      <div><h3>Kenapa selisih jam ke Eropa atau Amerika bisa berubah?</h3>
+      <p>Banyak negara di sana memajukan jam satu jam pada musim panas (daylight saving time). Hasil di sini mengikuti aturan yang berlaku pada tanggal yang tertera.</p></div>
+      <div><h3>Kenapa tanggalnya berbeda antar lokasi?</h3>
+      <p>Saat di Jakarta sudah lewat tengah malam, di New York masih siang hari sebelumnya. Karena itu tanggal setiap lokasi ikut ditampilkan.</p></div>
+      <div><h3>Lokasi apa saja yang tersedia?</h3>
+      <p>Hampir 8.000 bandara berkode IATA dan lebih dari 200.000 kota di seluruh dunia. Data kota dari <a href="https://www.geonames.org/" rel="noopener">GeoNames</a> (CC BY 4.0), untuk tempat berpenduduk minimal sekitar 500 orang.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer class="kaki">
+    <p>© <span id="tahun">2026</span> itungaja.id. Hasil hitungan di sini perkiraan, bukan tagihan resmi.</p>
+  </footer>
+</body>
+</html>

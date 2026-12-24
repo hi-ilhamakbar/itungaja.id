@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Time Zone Converter for World Cities and Airport Codes</title>
+  <meta name="description" content="Convert the time between cities and airports worldwide. Search a city or IATA code, compare up to 10 places, 12 or 24-hour format, with UTC offsets.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://itungaja.id/en/time-zone-converter/">
+  <link rel="alternate" hreflang="en" href="https://itungaja.id/konversi-zona-waktu/">
+  <link rel="alternate" hreflang="en" href="https://itungaja.id/en/time-zone-converter/">
+  <link rel="alternate" hreflang="x-default" href="https://itungaja.id/konversi-zona-waktu/">
+  <meta property="og:url" content="https://itungaja.id/en/time-zone-converter/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="itungaja">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta property="og:title" content="Time Zone Converter for World Cities and Airport Codes">
+  <meta property="og:description" content="Convert the time between cities and airports worldwide. Search a city or IATA code, compare up to 10 places, 12 or 24-hour format, with UTC offsets.">
+  <meta property="og:image" content="https://itungaja.id/og-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="itungaja: do the maths before you buy.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/tahun.js"></script>
+  <script type="module" src="/js/zona.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Time Zone Converter",
+      "url": "https://itungaja.id/en/time-zone-converter/",
+      "description": "Convert the time between cities and airports worldwide. Search a city or IATA code, compare up to 10 places, 12 or 24-hour format, with UTC offsets.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "en",
+      "dateModified": "2026-12-24",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "IDR"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://itungaja.id/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Time zones",
+          "item": "https://itungaja.id/en/time-zone-converter/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="lompat" href="#isi">Skip to content</a>
+  <header class="kepala">
+    <a href="/en/"><img src="/logo.svg" width="142" height="36" alt="itungaja, home"></a>
+    <nav aria-label="Main menu">
+      <a href="/en/#about">About</a>
+      <a href="/en/imei-tax/">IMEI tax</a>
+      <a href="/en/time-zone-converter/" aria-current="page">Time zones</a>
+      <a href="/en/#trik">Maths tricks</a>
+    </nav>
+    <a class="bahasa" href="/konversi-zona-waktu/" hreflang="id" lang="id" aria-label="ID, versi bahasa Indonesia"><img src="/flag-id.svg" width="24" height="16" alt="">ID</a>
+  </header>
+  <main id="isi">
+    <section class="lembar">
+      <h1 class="judul">Time zone converter</h1>
+      <p>Add cities or airports, then change the time in any of them. Every other place updates to match.</p>
+      <form id="zona" autocomplete="off">
+        <div class="zona-alat">
+          <div class="isian">
+            <label for="cari">Add a city or airport</label>
+            <input type="text" id="cari" name="cari" maxlength="60" spellcheck="false" autocapitalize="off" enterkeyhint="search" aria-describedby="cari-bantu zona-status">
+            <ul class="hasil-cari" id="hasil-cari"></ul>
+            <small id="zona-status" role="status"></small>
+            <small id="cari-bantu">Type a city, an airport name or an IATA code, such as Surabaya, Heathrow or CGK.</small>
+          </div>
+          <fieldset class="isian">
+            <legend>Time format</legend>
+            <label class="pilihan"><input type="radio" name="format" value="24" checked> 24-hour</label>
+            <label class="pilihan"><input type="radio" name="format" value="12"> 12-hour (AM/PM)</label>
+          </fieldset>
+        </div>
+        <noscript><p class="catatan">This converter needs JavaScript.</p></noscript>
+        <ul class="nota daftar" id="daftar" aria-label="Places"></ul>
+        <button class="tombol" type="button" id="sekarang">Use the current time</button>
+      </form>
+      <template id="pola-lokasi">
+        <li>
+          <div>
+            <h3></h3>
+            <p class="rincian"></p>
+          </div>
+          <div class="waktu">
+            <p><select></select><span aria-hidden="true">:</span><select></select> <strong class="utc"></strong></p>
+            <p class="tanggal"></p>
+          </div>
+          <button type="button">×</button>
+        </li>
+      </template>
+    </section>
+
+    <section class="lembar kuning">
+      <h2>Common questions</h2>
+      <div class="tanya">
+      <div><h3>What does UTC+7 mean?</h3>
+      <p>UTC is the world's reference time. UTC+7 means the clock is 7 hours ahead of UTC, as in Jakarta. UTC−5 means 5 hours behind.</p></div>
+      <div><h3>Why does the gap to Europe or America change?</h3>
+      <p>Many countries there move their clocks forward one hour in summer (daylight saving time). Results here follow the rules in force on the date shown.</p></div>
+      <div><h3>Why do the dates differ between places?</h3>
+      <p>When it is past midnight in Jakarta, it is still the previous day in New York. That is why each place shows its own date.</p></div>
+      <div><h3>Which places are included?</h3>
+      <p>Almost 8,000 airports with an IATA code and more than 200,000 cities worldwide. City data comes from <a href="https://www.geonames.org/" rel="noopener">GeoNames</a> (CC BY 4.0), covering places with roughly 500 people or more.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer class="kaki">
+    <p>© <span id="tahun">2026</span> itungaja.id. Results here are estimates, not an official bill.</p>
+  </footer>
+</body>
+</html>
