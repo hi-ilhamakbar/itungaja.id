@@ -6,9 +6,9 @@ const PPN = 11; // percent, effective: 12% x 11/12
 // Levies are rounded up to the next thousand rupiah.
 const persenKeRibuan = (nilai, persen) => Math.ceil((nilai * persen) / 100_000) * 1000;
 
-export function hitungImei(hargaUsd, kurs, dapatPembebasan) {
-  const harga = Math.round(hargaUsd * kurs);
-  const pembebasan = dapatPembebasan ? Math.min(harga, Math.round(PEMBEBASAN_USD * kurs)) : 0;
+export function hitungImei(hargaAsing, kurs, kursUsd, dapatPembebasan) {
+  const harga = Math.round(hargaAsing * kurs);
+  const pembebasan = dapatPembebasan ? Math.min(harga, Math.round(PEMBEBASAN_USD * kursUsd)) : 0;
   const nilaiPabean = harga - pembebasan;
   const beaMasuk = persenKeRibuan(nilaiPabean, BEA_MASUK);
   const ppn = persenKeRibuan(nilaiPabean + beaMasuk, PPN);

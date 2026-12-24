@@ -20,4 +20,6 @@ Setelah domain aktif, daftarkan `https://itungaja.id/sitemap.xml` di Google Sear
 
 ## Tarif pajak IMEI
 
-Tarif ada di `public/js/hitung-imei.js` dan mengikuti PMK 34/2025. Kalau aturan atau kurs contoh berubah, perbarui juga teks dan tabel di halamannya. `npm test` akan gagal bila tabelnya tidak cocok.
+Tarif ada di `public/js/hitung-imei.js` dan mengikuti PMK 34/2025. Kurs diambil browser pengunjung dari Coinbase, dengan ExchangeRate-API sebagai cadangan (`public/js/kurs.js`). Kalau sumbernya diganti, ubah juga `connect-src` di `public/_headers` dan `public/pajak-imei/index.html`.
+
+Kalau aturan atau kurs contoh berubah, perbarui juga teks dan tabel di halamannya. `npm test` akan gagal bila tabelnya tidak cocok.

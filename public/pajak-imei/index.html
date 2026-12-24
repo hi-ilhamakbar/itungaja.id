@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://api.coinbase.com https://open.er-api.com; form-action 'self'; base-uri 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kalkulator Pajak IMEI: Hitung Biaya Daftar HP Luar Negeri</title>
   <meta name="description" content="Hitung pajak IMEI HP dari luar negeri: bea masuk 10%, PPN 11%, dan pembebasan US$500. Lengkap dengan rumus, contoh, dan syarat daftar di Bea Cukai.">
@@ -78,20 +78,43 @@
   <main id="isi">
     <section class="lembar">
       <h1 class="judul">Kalkulator pajak IMEI</h1>
-      <p>Isi harga HP yang kamu beli di luar negeri. Bea masuk dan PPN untuk mendaftarkan IMEI-nya langsung terhitung.</p>
+      <p>Pilih mata uang dan isi harga HP yang kamu beli di luar negeri. Kursnya terisi otomatis, lalu bea masuk dan PPN untuk mendaftarkan IMEI-nya langsung terhitung.</p>
       <div class="hitung">
         <form id="kalkulator" autocomplete="off">
           <div class="isian">
-            <label for="harga">Harga HP (dolar AS)</label>
-            <input type="text" inputmode="decimal" id="harga" name="harga" value="1.000" maxlength="12" aria-describedby="harga-bantu harga-galat">
-            <small id="harga-bantu">Bawa dua HP? Jumlahkan harganya.</small>
-            <small class="galat" id="harga-galat" role="alert" hidden>Isi harga dari 1 sampai 100.000, misalnya 1.299.</small>
+            <label for="mata">Mata uang</label>
+            <select id="mata" name="mata">
+                <option value="AUD">AUD – Dolar Australia</option>
+                <option value="CAD">CAD – Dolar Kanada</option>
+                <option value="CNY">CNY – Yuan Tiongkok</option>
+                <option value="EUR">EUR – Euro</option>
+                <option value="GBP">GBP – Pound Inggris</option>
+                <option value="HKD">HKD – Dolar Hong Kong</option>
+                <option value="JPY">JPY – Yen Jepang</option>
+                <option value="MYR">MYR – Ringgit Malaysia</option>
+                <option value="SGD">SGD – Dolar Singapura</option>
+                <option value="THB">THB – Baht Thailand</option>
+                <option value="USD" selected>USD – Dolar AS</option>
+            </select>
           </div>
           <div class="isian">
-            <label for="kurs">Kurs pajak (rupiah per dolar)</label>
-            <input type="text" inputmode="decimal" id="kurs" name="kurs" value="18.155" maxlength="12" aria-describedby="kurs-bantu kurs-galat">
-            <small id="kurs-bantu">Angka awal ini kurs 18–24 November 2026. Ganti dengan <a href="https://fiskal.kemenkeu.go.id/informasi-publik/kurs-pajak" rel="noopener">kurs pajak minggu ini</a>.</small>
-            <small class="galat" id="kurs-galat" role="alert" hidden>Isi kurs dari 1.000 sampai 100.000, misalnya 18.155.</small>
+            <label for="harga">Harga HP</label>
+            <input type="text" inputmode="decimal" id="harga" name="harga" value="1.000" maxlength="13" aria-describedby="harga-bantu harga-galat">
+            <small id="harga-bantu">Dalam mata uang yang dipilih. Bawa dua HP? Jumlahkan harganya.</small>
+            <small class="galat" id="harga-galat" role="alert" hidden>Isi harga dari 1 sampai 10.000.000, misalnya 1.299.</small>
+          </div>
+          <div class="isian">
+            <label for="kurs" id="kurs-label">Kurs USD ke rupiah</label>
+            <input type="text" inputmode="decimal" id="kurs" name="kurs" maxlength="12" aria-describedby="kurs-status kurs-bantu kurs-galat">
+            <small id="kurs-status" role="status">Mengambil kurs terbaru…</small>
+            <small id="kurs-bantu">Bea Cukai memakai kurs pajak mingguan, bukan kurs pasar. Supaya lebih tepat, ganti dengan <a href="https://fiskal.kemenkeu.go.id/informasi-publik/kurs-pajak" rel="noopener">kurs pajak minggu ini</a>.</small>
+            <small class="galat" id="kurs-galat" role="alert" hidden>Isi kurs dari 10 sampai 100.000, misalnya 18.155.</small>
+          </div>
+          <div class="isian" id="isian-usd" hidden>
+            <label for="usd">Kurs USD ke rupiah</label>
+            <input type="text" inputmode="decimal" id="usd" name="usd" maxlength="12" aria-describedby="usd-bantu usd-galat">
+            <small id="usd-bantu">Dipakai untuk menghitung bebas pajak US$500.</small>
+            <small class="galat" id="usd-galat" role="alert" hidden>Isi kurs dari 10 sampai 100.000, misalnya 18.155.</small>
           </div>
           <fieldset class="isian">
             <legend>Daftar IMEI di mana?</legend>
@@ -103,12 +126,12 @@
         <div class="nota" id="hasil">
         <table class="susun">
           <caption>Hitungannya, dalam rupiah</caption>
-          <tr><th scope="row">Harga HP</th><td data-nilai="harga">18.155.000</td><td></td></tr>
-          <tr><th scope="row">Bebas pajak US$500</th><td data-nilai="pembebasan">9.077.500</td><td>−</td></tr>
-          <tr class="garis"><th scope="row">Yang kena pajak</th><td data-nilai="nilaiPabean">9.077.500</td><td></td></tr>
-          <tr class="mulai"><th scope="row">Bea masuk 10%</th><td data-nilai="beaMasuk">908.000</td><td></td></tr>
-          <tr><th scope="row">PPN 11%</th><td data-nilai="ppn">1.099.000</td><td>+</td></tr>
-          <tr class="garis total"><th scope="row">Bayar ke Bea Cukai</th><td data-nilai="total" aria-live="polite">2.007.000</td><td></td></tr>
+          <tr><th scope="row">Harga HP</th><td data-nilai="harga">–</td><td></td></tr>
+          <tr><th scope="row">Bebas pajak US$500</th><td data-nilai="pembebasan">–</td><td>−</td></tr>
+          <tr class="garis"><th scope="row">Yang kena pajak</th><td data-nilai="nilaiPabean">–</td><td></td></tr>
+          <tr class="mulai"><th scope="row">Bea masuk 10%</th><td data-nilai="beaMasuk">–</td><td></td></tr>
+          <tr><th scope="row">PPN 11%</th><td data-nilai="ppn">–</td><td>+</td></tr>
+          <tr class="garis total"><th scope="row">Bayar ke Bea Cukai</th><td data-nilai="total" aria-live="polite">–</td><td></td></tr>
         </table>
           <p class="catatan">Bea masuk dan PPN dibulatkan ke atas per seribu rupiah. Petugas Bea Cukai yang menetapkan nilai akhirnya.</p>
         </div>
@@ -128,8 +151,8 @@
       <p>Pendaftaran IMEI-nya sendiri gratis. Sejak PMK 34 Tahun 2025 berlaku pada 6 Juni 2025, PPh Pasal 22 tidak lagi dipungut untuk barang pribadi penumpang.</p>
       <h3>Cara cepat di kepala</h3>
       <p>Ambil kelebihan di atas US$500, lalu kalikan 22%. HP US$1.000 berarti kelebihannya US$500, jadi pajaknya kira-kira US$110.</p>
-      <h3>Harganya bukan dalam dolar AS?</h3>
-      <p>Ubah dulu: harga × kurs pajak mata uang itu ÷ kurs pajak dolar AS. Pakai kurs dari minggu yang sama.</p>
+      <h3>Kurs mana yang dipakai?</h3>
+      <p>Kalkulator mengisi kurs pasar terbaru. Tagihan Bea Cukai memakai kurs pajak yang ditetapkan Kementerian Keuangan tiap minggu, jadi hasilnya bisa sedikit berbeda.</p>
       </div>
 
       <div class="baca">
