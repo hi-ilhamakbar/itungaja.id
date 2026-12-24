@@ -9,12 +9,12 @@ npm test    # cek rumus dan tabel contoh
 
 ## Pasang ke cPanel
 
-`.cpanel.yml` menyalin isi `public/` ke `public_html` lewat Git™ Version Control.
+`.cpanel.yml` menyalin isi `public/` ke `public_html/itungaja.id` lewat Git™ Version Control.
 
-1. cPanel > Git™ Version Control > Create, lalu isi alamat clone repo ini. Taruh repo di luar `public_html`.
+1. Clone repo ada di `repositories/itungaja.id`, dibuat lewat cPanel > Git™ Version Control. Jangan diubah manual.
 2. Buka Manage > Pull or Deploy, klik **Update from Remote**, lalu **Deploy HEAD Commit**. Ulangi langkah ini tiap ada perubahan.
 
-Kalau domainnya addon domain, ganti folder tujuan di `.cpanel.yml`. File di `public_html` yang namanya sama, termasuk `.htaccess`, akan ditimpa. Aktifkan SSL sebelum deploy karena `.htaccess` mengalihkan semua kunjungan ke HTTPS.
+Jangan arahkan `.cpanel.yml` ke `public_html` langsung, karena domain lain ada di sana. File di `public_html/itungaja.id` yang namanya sama, termasuk `.htaccess`, akan ditimpa. Aktifkan SSL sebelum deploy karena `.htaccess` mengalihkan semua kunjungan ke HTTPS.
 
 Setelah domain aktif, daftarkan `https://itungaja.id/sitemap.xml` di Google Search Console.
 
